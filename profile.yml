@@ -1,0 +1,105 @@
+# Twinion16 profile — everything the build reads lives here.
+# Change the copy, run `python scripts/build.py`, commit, push. The daily
+# GitHub Action refreshes the live numbers (commits, stars, contributions).
+
+name: ARADHY
+handle: Twinion16
+tagline: "AI ENGINEER · RAG & AGENTS · SYSTEMS BUILDER"
+positioning: "Building MultiLink — multipath internet bonding in Rust."
+one_liner: "Many strands. One web."
+email: aradhgoyal1604@gmail.com
+github: Twinion16
+
+# --- THE ORIGIN · NOW strip + dossier ---------------------------------------
+now:
+  - label: BUILDING
+    text: "MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust."
+    accent: cyan
+  - label: EXPLORING
+    text: "RAG pipelines, retrieval evals and agent tooling that actually ships."
+    accent: yellow
+  - label: OPEN TO
+    text: "AI engineer roles, open-source collabs and hard networking problems."
+    accent: magenta
+
+dossier:
+  - kicker: WHO IS BEHIND THE MASK?
+    text: "I'm Aradhy — an AI engineer who cares about the unglamorous part: retrieval that cites its sources, agents that don't hallucinate their permissions, and networks that stay up when one path drops."
+  - kicker: THE DAY JOB (IN TRAINING)
+    text: "Designing RAG pipelines and tool-using agents — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust."
+  - kicker: THE NIGHT SHIFT
+    text: "Building MultiLink, a Rust system that bonds Wi-Fi, Ethernet and USB tethering into one resilient connection. 237 tests, a deterministic simulator, and a growing stack of ADRs."
+  - kicker: THE CODE OF HONOR
+    text: "Measure before optimizing. Write the ADR. Tests or it didn't happen. Ship in public."
+
+# --- SELECTED WORK · featured cover (ISSUE #01) + teasers (#02, #03) --------
+featured:
+  repo: MultiLink
+  issue: "01"
+  title: MULTILINK
+  tagline: "MANY LINKS. ONE UNBREAKABLE WEB."
+  bullets:
+    - "Bonds Wi-Fi, Ethernet and USB tethering into one Windows 11 interface"
+    - "Encrypted UDP multipath — Noise IKpsk2, WDRR scheduler, 4096-bit replay window"
+    - "Rust workspace with 237 tests, a 12-scenario simulator (92/92 checks) and strict CI"
+  stats_line: "RUST · 237 TESTS · 92/92 SIM CHECKS · CI ENFORCED"
+  stats_note: "Dec 2026 snapshot"
+
+teasers:
+  - kind: rag
+    issue: "02"
+    title: RAG ENGINE
+    subtitle: "Retrieval that reads between the lines — hybrid search, grounded answers, honest evals."
+    status: "IN DEVELOPMENT"
+  - kind: agents
+    issue: "03"
+    title: AGENTS
+    subtitle: "Tools that act on what they find — planning, memory and guarded actions."
+    status: "IN DEVELOPMENT"
+
+# --- WEB ARSENAL · 10 loadout cards (group: systems | ai) + README lines ----
+stack:
+  - name: Rust
+    group: systems
+    role: systems & networking
+    icon: rust
+  - name: Python
+    group: ai
+    role: AI & scripting
+    icon: python
+  - name: TypeScript
+    group: ai
+    role: interfaces & tooling
+    icon: typescript
+  - name: Linux
+    group: systems
+    role: servers & TUN/NAT
+    icon: linux
+  - name: Git
+    group: systems
+    role: version everything
+    icon: git
+  - name: Docker
+    group: systems
+    role: reproducible builds
+    icon: docker
+  - name: Networking
+    group: systems
+    role: UDP multipath · L3
+    icon: network
+  - name: Noise IKpsk2
+    group: systems
+    role: encrypted handshakes
+    icon: lock
+  - name: RAG
+    group: ai
+    role: retrieval & evals
+    icon: rag
+  - name: Agents
+    group: ai
+    role: tools & memory
+    icon: agent
+
+# --- SIGN-OFF ----------------------------------------------------------------
+footer_line: "NEXT ISSUE: WHATEVER WE BUILD TOGETHER"
+footer_note: "Open to AI engineering roles, RAG/agent builds and open-source collabs."

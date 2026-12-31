@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# QA / scratch outputs
+preview/_*
+refs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,4 @@
+requests>=2.31
+PyYAML>=6.0
+fonttools[woff]>=4.50
+brotli>=1.1
