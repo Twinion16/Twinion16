@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_meta import compute_stats, find_repo, fmt_day, load_data, load_profile  # noqa: E402
 from scene_hero import build_hero  # noqa: E402
 from scene_misc import build_bugle, build_divider, build_footer, build_radar  # noqa: E402
+from scene_system import build_blueprint, build_doctrine  # noqa: E402
 from scene_web import build_arsenal, build_city  # noqa: E402
 from scene_work import build_cover, build_teaser  # noqa: E402
 from svgkit import THEMES  # noqa: E402
@@ -29,15 +30,19 @@ DIMS = {
     "cover": (1150, 540),
     "teaser-rag": (392, 210),
     "teaser-agents": (392, 210),
+    "blueprint": (1150, 620),
+    "doctrine": (1150, 376),
     "arsenal": (1150, 470),
     "city": (1150, 470),
     "bugle": (1150, 208),
     "divider": (1150, 46),
     "footer": (1150, 340),
 }
-ORDER = ["hero", "radar", "cover", "teaser-rag", "teaser-agents", "arsenal", "city", "bugle", "divider", "footer"]
+ORDER = ["hero", "radar", "cover", "teaser-rag", "teaser-agents", "blueprint", "doctrine",
+         "arsenal", "city", "bugle", "divider", "footer"]
 # assets actually referenced by README.md (divider is used too)
-README_ASSETS = ["hero", "divider", "radar", "cover", "teaser-rag", "teaser-agents", "arsenal", "city", "bugle", "footer"]
+README_ASSETS = ["hero", "divider", "radar", "cover", "teaser-rag", "teaser-agents", "blueprint", "doctrine",
+                 "arsenal", "city", "bugle", "footer"]
 
 
 # ---------------------------------------------------------------------------
@@ -116,6 +121,17 @@ def alt_for(name: str, prof: dict, ctx: dict) -> str:
         for tz in prof["teasers"]:
             if tz["kind"] == kind:
                 return f"{tz['title']} — Issue #{tz['issue']} teaser cover ({tz['status']}). {tz['subtitle']}"
+    if name == "blueprint":
+        sd = prof["system_design"]
+        bands = " | ".join(f"{it['label']}: {it['text']}" for it in sd["flow"])
+        return ("The Blueprint — a systems-lab architecture map of a grounded AI system in four bands. " + bands +
+                " A design-note callout on the edge reads: shed load at the edge — backpressure + budgets beat a melted queue."
+                " Arrows labelled retrieve and context loop between the orchestrator and the retrieval stack; a notes strip reads: "
+                + sd["notes"])
+    if name == "doctrine":
+        sd = prof["system_design"]
+        rules = "; ".join(f"{i + 1}. {it['title']} — {it['text'].rstrip('.')}" for i, it in enumerate(sd["doctrine"]))
+        return "The Design Doctrine — six system design rules on a comic playbook card: " + rules + "."
     if name == "arsenal":
         return "Web Arsenal: " + ", ".join(f"{s['name']} ({s['role']})" for s in prof["stack"]) + "."
     if name == "city":
@@ -152,6 +168,10 @@ def build_svg(name: str, theme: dict, still: bool, prof: dict, ctx: dict) -> str
                 return build_teaser(theme, tz["kind"], tz["issue"], tz["title"], tz["subtitle"],
                                     tz.get("status", "IN DEVELOPMENT"), still=still)
         raise KeyError(name)
+    if name == "blueprint":
+        return build_blueprint(theme, prof["system_design"], still=still)
+    if name == "doctrine":
+        return build_doctrine(theme, prof["system_design"], still=still)
     if name == "arsenal":
         return build_arsenal(theme, prof["stack"], still=still)
     if name == "city":
@@ -209,9 +229,9 @@ def pic(name: str, alt: str, tag: str, prefix: str = "", bust: bool = True) -> s
 
 def intro_md(prof: dict, ctx: dict) -> str:
     return (
-        "**Many strands. One web.** I'm Aradhy — an AI engineer who bonds networks in Rust, grounds retrieval in evals, "
-        "and gives agents guardrails. Currently building **MultiLink**: multipath internet bonding for Windows 11, "
-        "with **RAG engines** and **agents** on the bench in the lab."
+        "**Many strands. One web.** I'm Aradhy — an AI engineer who designs systems end to end: bonding networks in Rust, "
+        "grounding retrieval in evals, and giving agents guardrails. Currently building **MultiLink**: multipath internet "
+        "bonding for Windows 11, with **RAG engines** and **agents** on the bench in the lab."
     )
 
 
@@ -233,13 +253,21 @@ def city_line(ctx: dict) -> str:
     return " · ".join(parts) + "."
 
 
+def sd_flow_lines(prof: dict) -> list[str]:
+    return [f"- **{f['label']}** — {f['text']}" for f in prof["system_design"]["flow"]]
+
+
+def sd_doctrine_lines(prof: dict) -> list[str]:
+    return [f"{i + 1}. **{it['title']}** — {it['text']}" for i, it in enumerate(prof["system_design"]["doctrine"])]
+
+
 def stack_lines(prof: dict) -> list[str]:
     """Real text homonyms for the Web Arsenal graphic, grouped like the card."""
     systems = [s for s in prof["stack"] if s.get("group", "systems") == "systems"]
     ai = [s for s in prof["stack"] if s.get("group") == "ai"]
     a = " · ".join(f"{s['name']} *({s['role']})*" for s in systems)
     b = " · ".join(f"{s['name']} *({s['role']})*" for s in ai)
-    return [f"- **Systems & networking** — {a}", f"- **AI & interfaces** — {b}"]
+    return [f"- **Systems & design** — {a}", f"- **AI & interfaces** — {b}"]
 
 
 def bugle_bullets(ctx: dict) -> list[str]:
@@ -277,6 +305,9 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
         for t in teasers
     )
     feat_bullets = "\n".join(f"- {x}" for x in feat["bullets"])
+    sd = prof["system_design"]
+    sd_flow_md = "\n".join(sd_flow_lines(prof))
+    sd_doctrine_md = "\n".join(sd_doctrine_lines(prof))
     stack_md = "\n".join(stack_lines(prof))
     bugle_md = "\n".join(bugle_bullets(ctx))
     city_remark = (
@@ -348,6 +379,24 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 > *Covers shown are in-development teasers — no fake launches and no inflated numbers. When they ship, they get a real Issue #{feat['issue']}-style cover.*
 
+## ◆ SYSTEMS LAB — BLUEPRINTS & TRADE-OFFS
+
+<div align="center">
+{pic("blueprint", alt["blueprint"], tag)}
+</div>
+
+{sd['lead']}
+
+{sd_flow_md}
+
+<div align="center">
+{pic("doctrine", alt["doctrine"], tag)}
+</div>
+
+{sd_doctrine_md}
+
+<sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub>
+
 ## ◆ WEB ARSENAL — TOOLS OF THE TRADE
 
 <div align="center">
@@ -378,7 +427,7 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 <div align="center">
 
-### Got a hard problem, a RAG pipeline to ship, or a role to fill?
+### Got a hard system to design, a RAG pipeline to ship, or a role to fill?
 
 **Let's build it together.**
 
@@ -414,7 +463,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,
 .markdown-body h2{font-size:1.5em;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:.3em;margin:32px 0 16px}
 .markdown-body h3{font-size:1.22em;font-weight:600;margin:26px 0 12px}
 .markdown-body p{margin:0 0 16px}
-.markdown-body ul{padding-left:2em;margin:0 0 16px}
+.markdown-body ul,.markdown-body ol{padding-left:2em;margin:0 0 16px}
 .markdown-body li{margin:.25em 0}
 .markdown-body a{color:var(--link);text-decoration:none}
 .markdown-body a:hover{text-decoration:underline}
@@ -448,6 +497,13 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
         for t in teasers
     )
     stack_lis = "\n".join(f"<li>{ln[2:].replace('**', '').replace('*', '')}</li>" for ln in stack_lines(prof))
+    sd = prof["system_design"]
+    sd_flow_html = "\n".join(
+        f"<li><strong>{html.escape(f['label'])}</strong> — {html.escape(f['text'])}</li>" for f in sd["flow"]
+    )
+    sd_doctrine_html = "\n".join(
+        f"<li><strong>{html.escape(it['title'])}</strong> — {html.escape(it['text'])}</li>" for it in sd["doctrine"]
+    )
     bugle_lis = []
     for i, b in enumerate(bugle_bullets(ctx)):
         h = ctx["headlines"][i]
@@ -522,6 +578,22 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 </ul>
 <blockquote><p><em>Covers shown are in-development teasers — no fake launches and no inflated numbers. When they ship, they get a real Issue #{feat['issue']}-style cover.</em></p></blockquote>
 
+<h2>◆ SYSTEMS LAB — BLUEPRINTS &amp; TRADE-OFFS</h2>
+<div class="center">
+{p("blueprint")}
+</div>
+<p>{html.escape(sd['lead'])}</p>
+<ul>
+{sd_flow_html}
+</ul>
+<div class="center">
+{p("doctrine")}
+</div>
+<ol>
+{sd_doctrine_html}
+</ol>
+<p><sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub></p>
+
 <h2>◆ WEB ARSENAL — TOOLS OF THE TRADE</h2>
 <div class="center">
 {p("arsenal")}
@@ -547,7 +619,7 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 
 <h2>◆ SEND A SIGNAL — LET'S BUILD</h2>
 <div class="center">
-<h3>Got a hard problem, a RAG pipeline to ship, or a role to fill?</h3>
+<h3>Got a hard system to design, a RAG pipeline to ship, or a role to fill?</h3>
 <p><strong>Let's build it together.</strong></p>
 <p><a href="{mail}"><strong>✉ {html.escape(prof['email'])}</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a></p>
 </div>
@@ -597,7 +669,7 @@ def main() -> None:
     print(f"\nTotal on disk: {total / 1024:.1f} KB across {len(sizes)} SVGs")
     print(f"README weight per view (light animated): {view_anim / 1024:.1f} KB | (still / reduced motion): {view_still / 1024:.1f} KB")
     print(f"Cache-bust tag: v={tag} · build {ctx['built_at']}")
-    print("background: hero · radar · cover · teasers · arsenal · city · bugle · divider · footer")
+    print("background: hero · radar · cover · teasers · blueprint · doctrine · arsenal · city · bugle · divider · footer")
 
 
 if __name__ == "__main__":

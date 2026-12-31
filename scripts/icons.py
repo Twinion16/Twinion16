@@ -62,6 +62,20 @@ def custom_icon(kind: str, cx: float, cy: float, size: float, fill: str, stroke_
         body = (
             f'<path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="{fill}"/>'
         )
+    elif kind == "arch":
+        body = (
+            f'<rect x="8" y="2.4" width="8" height="5" rx="1.2" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.2}"/>'
+            f'<path d="M12 7.4 V12 M4.6 12 H19.4 M4.6 12 V16.4 M19.4 12 V16.4" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.2}" stroke-linecap="round"/>'
+            f'<rect x="1.6" y="16.4" width="6" height="5" rx="1.2" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.2}"/>'
+            f'<rect x="16.4" y="16.4" width="6" height="5" rx="1.2" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.2}"/>'
+        )
+    elif kind == "mesh":
+        body = (
+            f'<path d="M12 4.4 L4.4 19 H19.6 Z" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.4}" stroke-linejoin="round"/>'
+            f'<path d="M12 14.2 V6.4 M10.4 15.2 L6.2 17.6 M13.6 15.2 L17.8 17.6" fill="none" stroke="{fill}" stroke-width="{stroke_w - 0.6}" stroke-linecap="round"/>'
+            f'<circle cx="12" cy="4.2" r="2.4" fill="{fill}"/><circle cx="4.3" cy="19.2" r="2.4" fill="{fill}"/>'
+            f'<circle cx="19.7" cy="19.2" r="2.4" fill="{fill}"/><circle cx="12" cy="14.4" r="2.1" fill="{fill}"/>'
+        )
     elif kind == "bolt":
         body = f'<path d="M13 2 L5 13.5 H11 L10 22 L19 9.5 H13 Z" fill="{fill}"/>'
     elif kind == "lock":

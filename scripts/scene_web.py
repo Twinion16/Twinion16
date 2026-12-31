@@ -124,12 +124,26 @@ def build_arsenal(t: dict, stack: list[dict], still: bool = False) -> str:
         out.append(f'<rect x="{ix + 3:.1f}" y="{iy + 3:.1f}" width="{ts}" height="{ts}" rx="13" fill="{blk}" opacity=".85"/>')
         out.append(f'<rect x="{ix:.1f}" y="{iy:.1f}" width="{ts}" height="{ts}" rx="13" fill="{acc}" stroke="{blk}" stroke-width="3"/>')
         out.append(_draw_icon(item["icon"], ix + ts / 2, iy + ts / 2, 31, glyph))
-        # name + role
+        # name + role (long names wrap to two lines instead of shrinking past legibility)
         name = item["name"]
-        nsize = fit_size("delagothic", name, card_w - 30, 21, 12)
+        nw = card_w - 30
         ny = cy + card_h - 40
-        out.append(d.text(cx + 15, ny + 2.5, name, "delagothic", nsize, fill=acc if not dark else t["yellow"] if acc_key == "yellow2" else acc, opacity=0.55))
-        out.append(d.text(cx + 13, ny, name, "delagothic", nsize, fill=ink))
+        need = fit_size("delagothic", name, nw, 21, 1)
+        shadow_col = acc if not dark else t["yellow"] if acc_key == "yellow2" else acc
+        if need >= 13:
+            out.append(d.text(cx + 15, ny + 2.5, name, "delagothic", need, fill=shadow_col, opacity=0.55))
+            out.append(d.text(cx + 13, ny, name, "delagothic", need, fill=ink))
+        else:
+            words = name.split()
+            best = min(
+                ((" ".join(words[:k]), " ".join(words[k:])) for k in range(1, len(words))),
+                key=lambda pair: max(text_w("delagothic", pair[0], 1), text_w("delagothic", pair[1], 1)),
+            )
+            nsize = min(16.0, nw / max(text_w("delagothic", best[0], 1), text_w("delagothic", best[1], 1)))
+            for li, ln in enumerate(best):
+                base = ny - 11 + li * 17.5
+                out.append(d.text(cx + 15, base + 2.4, ln, "delagothic", nsize, fill=shadow_col, opacity=0.55))
+                out.append(d.text(cx + 13, base, ln, "delagothic", nsize, fill=ink))
         role = item["role"].upper()
         out.append(d.text(cx + 14, cy + card_h - 16, role, "jetbrains700", 10.6, fill=t["muted"], ls=0.5))
         out.append("</g></g>" if not still else "</g>")

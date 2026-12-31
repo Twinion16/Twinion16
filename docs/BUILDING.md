@@ -9,7 +9,7 @@ subsets into the SVGs).
 profile.yml          ← you edit this (copy, stack, links)
 data/*.json          ← fetched by scripts/fetch_data.py (live numbers)
 scripts/             ← scene builders + orchestrator
-assets/{light,dark}  ← generated: 10 scenes × 2 themes × {animated, still} = 40 SVGs
+assets/{light,dark}  ← generated: 12 scenes × 2 themes × {animated, still} = 48 SVGs
 README.md            ← generated
 preview/index.html   ← generated local preview with GitHub-ish styling
 ```
@@ -22,7 +22,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python scripts/fetch_data.py   # refresh data/github.json + data/contributions.json
-python scripts/build.py        # rebuild 40 SVGs, README.md and preview/index.html
+python scripts/build.py        # rebuild 48 SVGs, README.md and preview/index.html
 python scripts/selftest.py     # XML validity, animation contracts, links, weight budget
 ```
 
@@ -42,8 +42,20 @@ Open `profile.yml` and change any of:
 | `dossier[]` | the collapsible "UNMASK THE DOSSIER" details block |
 | `featured` | ISSUE #01 cover, heading, bullets, stats line |
 | `teasers[]` | ISSUE #02 / #03 "IN THE LAB" teaser covers + README lines |
+| `system_design.lead` | SYSTEMS LAB intro paragraph |
+| `system_design.flow[]` | README bullets for the blueprint bands (`label`, `text`) |
+| `system_design.doctrine[]` (6) | DESIGN DOCTRINE cards + README list (`title`, `text`, `icon`) |
+| `system_design.notes` | single line in the blueprint's NOTES strip |
 | `stack[]` (10) | LOADOUT cards + the two README homonym lines (`group: systems \| ai`) |
 | `footer_line`, `footer_note` | footer caption card |
+
+The SYSTEMS LAB section pairs two builders in `scripts/scene_system.py`:
+`build_blueprint` (1150×620 — four bands EDGE / CONTROL / DATA / LEARN with
+animated wire pulses, a rotating orchestrator loop and labelled retrieve /
+context wires) and `build_doctrine` (1150×376 — six design-rule cards). Icons
+for the doctrine cards are local (`target`, `math`, `trade`, `fail`, `pulse`,
+`core`); the System Design and Distributed Systems stack cards use the custom
+`arch` and `mesh` glyphs in `scripts/icons.py`.
 
 Then run `python scripts/build.py && python scripts/selftest.py`.
 
@@ -93,7 +105,8 @@ Each graphic is a `<picture>` with four candidates:
   city stats, Bugle headlines) for accessibility, SEO and mobile readers.
 
 Scene sizes: hero 1150×500 · radar 1150×128 · cover 1150×540 · teasers 392×210 ·
-arsenal 1150×470 · city 1150×470 · bugle 1150×208 · divider 1150×46 · footer 1150×340.
+blueprint 1150×620 · doctrine 1150×376 · arsenal 1150×470 · city 1150×470 ·
+bugle 1150×208 · divider 1150×46 · footer 1150×340.
 
 ## The daily refresh
 
@@ -119,16 +132,16 @@ cannot push, add a fine-grained PAT as an Actions secret and use it for checkout
    accepts `theme, project, still`).
 3. Register it in `scripts/build.py` (`DIMS`, `ORDER`, `README_ASSETS`,
    `build_svg`, `alt_for`) and in `scripts/selftest.py`'s expectations
-   (`11 <picture> blocks`, `6 sections`, etc.).
+   (`13 <picture> blocks`, `7 sections`, etc.).
 4. Rebuild + selftest. When RAG Engine or Agents ships, swap their teaser for a
    proper Issue cover and drop the "IN THE LAB" note.
 
 ## QA & housekeeping
 
-- `selftest.py` checks: 40 SVGs parse, sizes/viewBox, `<title>`/`<desc>`,
+- `selftest.py` checks: 48 SVGs parse, sizes/viewBox, `<title>`/`<desc>`,
   `role="img"`, no external href/src, no `<script>`, no `<image>`, still
   variants are motion-free, animated variants aren't, README picture blocks and
-  their files resolve, links exist, weight budget (≤1200 KB disk, ≤450 KB/view).
+  their files resolve, links exist, weight budget (≤1600 KB disk, ≤450 KB/view).
 - `preview/_*`, `refs/`, `__pycache__` are git-ignored scratch areas.
 - Fonts (Bangers, Dela Gothic One, Space Grotesk, JetBrains Mono — SIL OFL) and
   icons (Simple Icons — CC0) are credited in the README footer; subsets are

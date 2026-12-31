@@ -76,7 +76,7 @@ def main() -> int:
     readme = readme_path.read_text(encoding="utf-8")
     check(len(readme.encode("utf-8")) < 32_000, f"README too large: {len(readme.encode('utf-8'))} bytes")
     pics = re.findall(r"<picture>.*?</picture>", readme, re.S)
-    check(len(pics) == 11, f"expected 11 <picture> blocks in README, found {len(pics)}")
+    check(len(pics) == 13, f"expected 13 <picture> blocks in README, found {len(pics)}")
     for blk in pics:
         srcs = re.findall(r'srcset="([^"]+)"', blk)
         img = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)" height="(\d+)"', blk)
@@ -95,13 +95,15 @@ def main() -> int:
     check("prefers-color-scheme: dark" in readme and "prefers-reduced-motion: reduce" in readme,
           "README missing dark / reduced-motion sources")
     check("ISSUE #02" in readme and "IN THE LAB" in readme.upper(), "README missing next-arc teaser labelling")
+    check("SYSTEMS LAB" in readme and "DESIGN DOCTRINE" in readme.upper(), "README missing systems-lab section")
+    check("System Design" in readme and "Distributed Systems" in readme, "README missing system-design stack lines")
     for bad in ("None", "{", "}", "TODO", "lorem", "undefined"):
         check(bad not in readme, f"README contains suspicious placeholder text: {bad!r}")
-    check(len(re.findall(r"^## ◆ ", readme, re.M)) == 6, "expected 6 styled section headings")
+    check(len(re.findall(r"^## ◆ ", readme, re.M)) == 7, "expected 7 styled section headings")
 
     # weight budget
     view_anim = sum((assets / "light" / f"{n}.svg").stat().st_size for n in README_ASSETS)
-    check(total / 1024 <= 1200, f"assets on disk exceed 1200 KB budget: {total / 1024:.1f} KB")
+    check(total / 1024 <= 1600, f"assets on disk exceed 1600 KB budget: {total / 1024:.1f} KB")
     check(view_anim / 1024 <= 450, f"one README view weighs {view_anim / 1024:.1f} KB (budget 450 KB)")
 
     # preview harness
@@ -119,8 +121,8 @@ def main() -> int:
             print("  ✗", f)
         return 1
     print("SELFTEST OK")
-    print(f"  40 SVGs · {total / 1024:.1f} KB on disk · README view weight {view_anim / 1024:.1f} KB (animated light) · README {len(readme.encode('utf-8')) / 1024:.1f} KB")
-    print(f"  {len(pics)} responsive <picture> blocks (3 sources + img each) · 6 sections · all links + files resolved")
+    print(f"  {len(ORDER) * 4} SVGs · {total / 1024:.1f} KB on disk · README view weight {view_anim / 1024:.1f} KB (animated light) · README {len(readme.encode('utf-8')) / 1024:.1f} KB")
+    print(f"  {len(pics)} responsive <picture> blocks (3 sources + img each) · 7 sections · all links + files resolved")
     return 0
 
 

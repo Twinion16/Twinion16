@@ -10,15 +10,15 @@
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/hero-still.svg?v=20261231">
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg?v=20261231">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/hero-still.svg?v=20261231">
-  <img src="assets/light/hero.svg?v=20261231" alt="Aradhy — AI ENGINEER · RAG &amp; AGENTS · SYSTEMS BUILDER. Comic-book masthead: a spider-hero swings on silk above a city skyline while the name ARADHY hangs from threads. Building MultiLink — multipath internet bonding in Rust. Light mode wears the classic red-and-blue suit; dark mode switches to the black symbiote suit." width="1150" height="500">
+  <img src="assets/light/hero.svg?v=20261231" alt="Aradhy — AI ENGINEER · SYSTEM DESIGN · RAG &amp; AGENTS. Comic-book masthead: a spider-hero swings on silk above a city skyline while the name ARADHY hangs from threads. Building MultiLink — multipath internet bonding in Rust. Light mode wears the classic red-and-blue suit; dark mode switches to the black symbiote suit." width="1150" height="500">
 </picture>
 </div>
 
 <div align="center">
 
-**`AI ENGINEER · RAG & AGENTS · SYSTEMS BUILDER`**
+**`AI ENGINEER · SYSTEM DESIGN · RAG & AGENTS`**
 
-**Many strands. One web.** I'm Aradhy — an AI engineer who bonds networks in Rust, grounds retrieval in evals, and gives agents guardrails. Currently building **MultiLink**: multipath internet bonding for Windows 11, with **RAG engines** and **agents** on the bench in the lab.
+**Many strands. One web.** I'm Aradhy — an AI engineer who designs systems end to end: bonding networks in Rust, grounding retrieval in evals, and giving agents guardrails. Currently building **MultiLink**: multipath internet bonding for Windows 11, with **RAG engines** and **agents** on the bench in the lab.
 
 [**✉ EMAIL**](mailto:aradhgoyal1604@gmail.com?subject=Signal%20from%20GitHub) &nbsp;·&nbsp; [**GITHUB · @Twinion16**](https://github.com/Twinion16) &nbsp;·&nbsp; [**MULTILINK**](https://github.com/Twinion16/MultiLink)
 
@@ -40,7 +40,7 @@
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/radar-still.svg?v=20261231">
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/radar.svg?v=20261231">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/radar-still.svg?v=20261231">
-  <img src="assets/light/radar.svg?v=20261231" alt="On the radar right now — BUILDING: MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust. | EXPLORING: RAG pipelines, retrieval evals and agent tooling that actually ships. | OPEN TO: AI engineer roles, open-source collabs and hard networking problems." width="1150" height="128">
+  <img src="assets/light/radar.svg?v=20261231" alt="On the radar right now — BUILDING: MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust. | EXPLORING: System design for AI products — RAG pipelines, retrieval evals and agent tooling that ships. | OPEN TO: AI engineering and system design roles, open-source collabs, and hard networking problems." width="1150" height="128">
 </picture>
 </div>
 
@@ -50,7 +50,9 @@
 
 **WHO IS BEHIND THE MASK?** I'm Aradhy — an AI engineer who cares about the unglamorous part: retrieval that cites its sources, agents that don't hallucinate their permissions, and networks that stay up when one path drops.
 
-**THE DAY JOB (IN TRAINING)** Designing RAG pipelines and tool-using agents — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust.
+**THE CRAFT — SYSTEM DESIGN** I think in blueprints: requirements first, back-of-envelope math, then boxes and arrows that each carry a timeout, a retry budget and a metric. Boring core, sharp edges — the cleverness only goes where it earns its keep.
+
+**THE DAY JOB (IN TRAINING)** Designing RAG pipelines, tool-using agents and the systems around them — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust.
 
 **THE NIGHT SHIFT** Building MultiLink, a Rust system that bonds Wi-Fi, Ethernet and USB tethering into one resilient connection. 237 tests, a deterministic simulator, and a growing stack of ADRs.
 
@@ -100,6 +102,42 @@
 
 > *Covers shown are in-development teasers — no fake launches and no inflated numbers. When they ship, they get a real Issue #01-style cover.*
 
+## ◆ SYSTEMS LAB — BLUEPRINTS & TRADE-OFFS
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/blueprint-still.svg?v=20261231">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/blueprint.svg?v=20261231">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/blueprint-still.svg?v=20261231">
+  <img src="assets/light/blueprint.svg?v=20261231" alt="The Blueprint — a systems-lab architecture map of a grounded AI system in four bands. 01 · EDGE: Auth, rate limits and request budgets. Shed load at the edge with backpressure before a slow model melts the queue. | 02 · CONTROL: Orchestrator, LLM gateway and guardrails. Plan, act, observe — with model fallbacks and PII, policy and citation checks before anything ships. | 03 · DATA: Hybrid index, hybrid retrieval, reranker. Tools sit beside the orchestrator; BM25 and vectors fuse, rerank, and return context with receipts. | 04 · LEARN: Observability, eval harness, ship gate. Every trace carries a cost; every change runs against a golden set; no green evals, no deploy. A design-note callout on the edge reads: shed load at the edge — backpressure + budgets beat a melted queue. Arrows labelled retrieve and context loop between the orchestrator and the retrieval stack; a notes strip reads: Every box owns one job · every arrow has a timeout, a retry budget and a metric · if it can fail silently, it will." width="1150" height="620">
+</picture>
+</div>
+
+I design systems the way I debug them: trace the request end to end, name the bottleneck, and write down the trade-off. This is the blueprint I reach for when an AI product has to stay up under real traffic — and the doctrine that keeps it honest.
+
+- **01 · EDGE** — Auth, rate limits and request budgets. Shed load at the edge with backpressure before a slow model melts the queue.
+- **02 · CONTROL** — Orchestrator, LLM gateway and guardrails. Plan, act, observe — with model fallbacks and PII, policy and citation checks before anything ships.
+- **03 · DATA** — Hybrid index, hybrid retrieval, reranker. Tools sit beside the orchestrator; BM25 and vectors fuse, rerank, and return context with receipts.
+- **04 · LEARN** — Observability, eval harness, ship gate. Every trace carries a cost; every change runs against a golden set; no green evals, no deploy.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/doctrine-still.svg?v=20261231">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/doctrine.svg?v=20261231">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/doctrine-still.svg?v=20261231">
+  <img src="assets/light/doctrine.svg?v=20261231" alt="The Design Doctrine — six system design rules on a comic playbook card: 1. REQUIREMENTS FIRST — Define users, SLOs, and the failure modes before drawing a single box; 2. DO THE MATH — Back-of-envelope QPS, storage, tokens and cost — before the whiteboard gets confident; 3. NAME THE TRADE-OFF — Every design buys something and pays for it. Say both out loud, in writing; 4. DESIGN FOR FAILURE — Timeouts, retries with jitter, circuit breakers, graceful degradation — assume every dependency blinks; 5. OBSERVABILITY BY DEFAULT — Metrics, traces and structured logs from day one — if you can&#x27;t see it, you can&#x27;t operate it; 6. BORING CORE, SHARP EDGES — Keep the core simple and proven; put the cleverness only where it earns its keep." width="1150" height="376">
+</picture>
+</div>
+
+1. **REQUIREMENTS FIRST** — Define users, SLOs, and the failure modes before drawing a single box.
+2. **DO THE MATH** — Back-of-envelope QPS, storage, tokens and cost — before the whiteboard gets confident.
+3. **NAME THE TRADE-OFF** — Every design buys something and pays for it. Say both out loud, in writing.
+4. **DESIGN FOR FAILURE** — Timeouts, retries with jitter, circuit breakers, graceful degradation — assume every dependency blinks.
+5. **OBSERVABILITY BY DEFAULT** — Metrics, traces and structured logs from day one — if you can't see it, you can't operate it.
+6. **BORING CORE, SHARP EDGES** — Keep the core simple and proven; put the cleverness only where it earns its keep.
+
+<sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub>
+
 ## ◆ WEB ARSENAL — TOOLS OF THE TRADE
 
 <div align="center">
@@ -107,11 +145,11 @@
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/arsenal-still.svg?v=20261231">
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/arsenal.svg?v=20261231">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/arsenal-still.svg?v=20261231">
-  <img src="assets/light/arsenal.svg?v=20261231" alt="Web Arsenal: Rust (systems &amp; networking), Python (AI &amp; scripting), TypeScript (interfaces &amp; tooling), Linux (servers &amp; TUN/NAT), Git (version everything), Docker (reproducible builds), Networking (UDP multipath · L3), Noise IKpsk2 (encrypted handshakes), RAG (retrieval &amp; evals), Agents (tools &amp; memory)." width="1150" height="470">
+  <img src="assets/light/arsenal.svg?v=20261231" alt="Web Arsenal: Rust (systems &amp; networking), Python (AI &amp; scripting), TypeScript (interfaces &amp; tooling), System Design (blueprints &amp; trade-offs), Distributed Systems (queues · consistency), Linux (servers &amp; TUN/NAT), Docker (reproducible builds), Networking (UDP multipath · L3), RAG (retrieval &amp; evals), Agents (tools &amp; memory)." width="1150" height="470">
 </picture>
 </div>
 
-- **Systems & networking** — Rust *(systems & networking)* · Linux *(servers & TUN/NAT)* · Git *(version everything)* · Docker *(reproducible builds)* · Networking *(UDP multipath · L3)* · Noise IKpsk2 *(encrypted handshakes)*
+- **Systems & design** — Rust *(systems & networking)* · System Design *(blueprints & trade-offs)* · Distributed Systems *(queues · consistency)* · Linux *(servers & TUN/NAT)* · Docker *(reproducible builds)* · Networking *(UDP multipath · L3)*
 - **AI & interfaces** — Python *(AI & scripting)* · TypeScript *(interfaces & tooling)* · RAG *(retrieval & evals)* · Agents *(tools & memory)*
 
 ## ◆ THE CITY NEVER SLEEPS — CONTRIBUTION SKYLINE
@@ -142,13 +180,13 @@
 - **IN THE LAB · NEXT ARC** — RAG ENGINE + AGENTS: first look at what comes next
 - **CITY DESK · CONTRIBUTIONS** — 54 contributions, a 4-day streak and a 29-contribution day
 
-<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2026-12-31 12:29 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
+<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2026-12-31 13:14 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
 
 ## ◆ SEND A SIGNAL — LET'S BUILD
 
 <div align="center">
 
-### Got a hard problem, a RAG pipeline to ship, or a role to fill?
+### Got a hard system to design, a RAG pipeline to ship, or a role to fill?
 
 **Let's build it together.**
 

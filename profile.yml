@@ -4,7 +4,7 @@
 
 name: ARADHY
 handle: Twinion16
-tagline: "AI ENGINEER · RAG & AGENTS · SYSTEMS BUILDER"
+tagline: "AI ENGINEER · SYSTEM DESIGN · RAG & AGENTS"
 positioning: "Building MultiLink — multipath internet bonding in Rust."
 one_liner: "Many strands. One web."
 email: aradhgoyal1604@gmail.com
@@ -16,17 +16,19 @@ now:
     text: "MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust."
     accent: cyan
   - label: EXPLORING
-    text: "RAG pipelines, retrieval evals and agent tooling that actually ships."
+    text: "System design for AI products — RAG pipelines, retrieval evals and agent tooling that ships."
     accent: yellow
   - label: OPEN TO
-    text: "AI engineer roles, open-source collabs and hard networking problems."
+    text: "AI engineering and system design roles, open-source collabs, and hard networking problems."
     accent: magenta
 
 dossier:
   - kicker: WHO IS BEHIND THE MASK?
     text: "I'm Aradhy — an AI engineer who cares about the unglamorous part: retrieval that cites its sources, agents that don't hallucinate their permissions, and networks that stay up when one path drops."
+  - kicker: THE CRAFT — SYSTEM DESIGN
+    text: "I think in blueprints: requirements first, back-of-envelope math, then boxes and arrows that each carry a timeout, a retry budget and a metric. Boring core, sharp edges — the cleverness only goes where it earns its keep."
   - kicker: THE DAY JOB (IN TRAINING)
-    text: "Designing RAG pipelines and tool-using agents — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust."
+    text: "Designing RAG pipelines, tool-using agents and the systems around them — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust."
   - kicker: THE NIGHT SHIFT
     text: "Building MultiLink, a Rust system that bonds Wi-Fi, Ethernet and USB tethering into one resilient connection. 237 tests, a deterministic simulator, and a growing stack of ADRs."
   - kicker: THE CODE OF HONOR
@@ -57,6 +59,39 @@ teasers:
     subtitle: "Tools that act on what they find — planning, memory and guarded actions."
     status: "IN DEVELOPMENT"
 
+# --- SYSTEMS LAB · blueprint bands + design doctrine -------------------------
+system_design:
+  lead: "I design systems the way I debug them: trace the request end to end, name the bottleneck, and write down the trade-off. This is the blueprint I reach for when an AI product has to stay up under real traffic — and the doctrine that keeps it honest."
+  flow:
+    - label: "01 · EDGE"
+      text: "Auth, rate limits and request budgets. Shed load at the edge with backpressure before a slow model melts the queue."
+    - label: "02 · CONTROL"
+      text: "Orchestrator, LLM gateway and guardrails. Plan, act, observe — with model fallbacks and PII, policy and citation checks before anything ships."
+    - label: "03 · DATA"
+      text: "Hybrid index, hybrid retrieval, reranker. Tools sit beside the orchestrator; BM25 and vectors fuse, rerank, and return context with receipts."
+    - label: "04 · LEARN"
+      text: "Observability, eval harness, ship gate. Every trace carries a cost; every change runs against a golden set; no green evals, no deploy."
+  doctrine:
+    - title: "REQUIREMENTS FIRST"
+      text: "Define users, SLOs, and the failure modes before drawing a single box."
+      icon: target
+    - title: "DO THE MATH"
+      text: "Back-of-envelope QPS, storage, tokens and cost — before the whiteboard gets confident."
+      icon: math
+    - title: "NAME THE TRADE-OFF"
+      text: "Every design buys something and pays for it. Say both out loud, in writing."
+      icon: trade
+    - title: "DESIGN FOR FAILURE"
+      text: "Timeouts, retries with jitter, circuit breakers, graceful degradation — assume every dependency blinks."
+      icon: fail
+    - title: "OBSERVABILITY BY DEFAULT"
+      text: "Metrics, traces and structured logs from day one — if you can't see it, you can't operate it."
+      icon: pulse
+    - title: "BORING CORE, SHARP EDGES"
+      text: "Keep the core simple and proven; put the cleverness only where it earns its keep."
+      icon: core
+  notes: "Every box owns one job · every arrow has a timeout, a retry budget and a metric · if it can fail silently, it will."
+
 # --- WEB ARSENAL · 10 loadout cards (group: systems | ai) + README lines ----
 stack:
   - name: Rust
@@ -71,14 +106,18 @@ stack:
     group: ai
     role: interfaces & tooling
     icon: typescript
+  - name: System Design
+    group: systems
+    role: blueprints & trade-offs
+    icon: arch
+  - name: Distributed Systems
+    group: systems
+    role: queues · consistency
+    icon: mesh
   - name: Linux
     group: systems
     role: servers & TUN/NAT
     icon: linux
-  - name: Git
-    group: systems
-    role: version everything
-    icon: git
   - name: Docker
     group: systems
     role: reproducible builds
@@ -87,10 +126,6 @@ stack:
     group: systems
     role: UDP multipath · L3
     icon: network
-  - name: Noise IKpsk2
-    group: systems
-    role: encrypted handshakes
-    icon: lock
   - name: RAG
     group: ai
     role: retrieval & evals
@@ -102,4 +137,4 @@ stack:
 
 # --- SIGN-OFF ----------------------------------------------------------------
 footer_line: "NEXT ISSUE: WHATEVER WE BUILD TOGETHER"
-footer_note: "Open to AI engineering roles, RAG/agent builds and open-source collabs."
+footer_note: "Open to AI engineering and system design roles, RAG/agent builds and open-source collabs."
