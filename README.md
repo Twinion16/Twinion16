@@ -7,10 +7,10 @@
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/hero-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/hero-still.svg?v=20261231">
-  <img src="assets/light/hero.svg?v=20261231" alt="Aradhy — AI ENGINEER · SYSTEM DESIGN · RAG &amp; AGENTS. Comic-book masthead: a spider-hero swings on silk above a city skyline while the name ARADHY hangs from threads. Building MultiLink — multipath internet bonding in Rust. Light mode wears the classic red-and-blue suit; dark mode switches to the black symbiote suit." width="1150" height="500">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/hero-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/hero-still.svg?v=20270101">
+  <img src="assets/light/hero.svg?v=20270101" alt="Aradhy — AI ENGINEER · SYSTEM DESIGN · RAG &amp; AGENTS. Comic-book masthead: a spider-hero swings on silk above a city skyline while the name ARADHY hangs from threads. Building MultiLink — multipath internet bonding in Rust. Light mode wears the classic red-and-blue suit; dark mode switches to the black symbiote suit." width="1150" height="500">
 </picture>
 </div>
 
@@ -26,10 +26,10 @@
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/divider-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/divider-still.svg?v=20261231">
-  <img src="assets/light/divider.svg?v=20261231" alt="A silk thread stretches across the page while a small spider crawls along it." width="1150" height="46">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/divider-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/divider-still.svg?v=20270101">
+  <img src="assets/light/divider.svg?v=20270101" alt="A silk thread stretches across the page while a small spider crawls along it." width="1150" height="46">
 </picture>
 </div>
 
@@ -37,10 +37,10 @@
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/radar-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/radar.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/radar-still.svg?v=20261231">
-  <img src="assets/light/radar.svg?v=20261231" alt="On the radar right now — BUILDING: MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust. | EXPLORING: System design for AI products — RAG pipelines, retrieval evals and agent tooling that ships. | OPEN TO: AI engineering and system design roles, open-source collabs, and hard networking problems." width="1150" height="128">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/radar-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/radar.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/radar-still.svg?v=20270101">
+  <img src="assets/light/radar.svg?v=20270101" alt="On the radar right now — BUILDING: MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust. | EXPLORING: System design for AI products — RAG pipelines, retrieval evals and agent tooling that ships. | OPEN TO: AI engineering and system design roles, open-source collabs, and hard networking problems." width="1150" height="128">
 </picture>
 </div>
 
@@ -66,10 +66,10 @@
 
 <div align="center">
 <a href="https://github.com/Twinion16/MultiLink"><picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/cover-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/cover.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/cover-still.svg?v=20261231">
-  <img src="assets/light/cover.svg?v=20261231" alt="MULTILINK — Issue #01 comic cover. MANY LINKS. ONE UNBREAKABLE WEB. Bonds Wi-Fi, Ethernet and USB tethering into one Windows 11 interface Encrypted UDP multipath — Noise IKpsk2, WDRR scheduler, 4096-bit replay window Rust workspace with 237 tests, a 12-scenario simulator (92/92 checks) and strict CI RUST · 237 TESTS · 92/92 SIM CHECKS · CI ENFORCED." width="1150" height="540">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/cover-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/cover.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/cover-still.svg?v=20270101">
+  <img src="assets/light/cover.svg?v=20270101" alt="MULTILINK — Issue #01 comic cover. MANY LINKS. ONE UNBREAKABLE WEB. Bonds Wi-Fi, Ethernet and USB tethering into one Windows 11 interface Encrypted UDP multipath — Noise IKpsk2, WDRR scheduler, 4096-bit replay window Rust workspace with 237 tests, a 12-scenario simulator (92/92 checks) and strict CI RUST · 237 TESTS · 92/92 SIM CHECKS · CI ENFORCED." width="1150" height="540">
 </picture></a>
 </div>
 
@@ -85,15 +85,15 @@
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/teaser-rag-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/teaser-rag.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/teaser-rag-still.svg?v=20261231">
-  <img src="assets/light/teaser-rag.svg?v=20261231" alt="RAG ENGINE — Issue #02 teaser cover (IN DEVELOPMENT). Retrieval that reads between the lines — hybrid search, grounded answers, honest evals." width="392" height="210">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/teaser-rag-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/teaser-rag.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/teaser-rag-still.svg?v=20270101">
+  <img src="assets/light/teaser-rag.svg?v=20270101" alt="RAG ENGINE — Issue #02 teaser cover (IN DEVELOPMENT). Retrieval that reads between the lines — hybrid search, grounded answers, honest evals." width="392" height="210">
 </picture> &nbsp; <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/teaser-agents-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/teaser-agents.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/teaser-agents-still.svg?v=20261231">
-  <img src="assets/light/teaser-agents.svg?v=20261231" alt="AGENTS — Issue #03 teaser cover (IN DEVELOPMENT). Tools that act on what they find — planning, memory and guarded actions." width="392" height="210">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/teaser-agents-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/teaser-agents.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/teaser-agents-still.svg?v=20270101">
+  <img src="assets/light/teaser-agents.svg?v=20270101" alt="AGENTS — Issue #03 teaser cover (IN DEVELOPMENT). Tools that act on what they find — planning, memory and guarded actions." width="392" height="210">
 </picture>
 </div>
 
@@ -106,10 +106,10 @@
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/blueprint-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/blueprint.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/blueprint-still.svg?v=20261231">
-  <img src="assets/light/blueprint.svg?v=20261231" alt="The Blueprint — a systems-lab architecture map of a grounded AI system in four bands. 01 · EDGE: Auth, rate limits and request budgets. Shed load at the edge with backpressure before a slow model melts the queue. | 02 · CONTROL: Orchestrator, LLM gateway and guardrails. Plan, act, observe — with model fallbacks and PII, policy and citation checks before anything ships. | 03 · DATA: Hybrid index, hybrid retrieval, reranker. Tools sit beside the orchestrator; BM25 and vectors fuse, rerank, and return context with receipts. | 04 · LEARN: Observability, eval harness, ship gate. Every trace carries a cost; every change runs against a golden set; no green evals, no deploy. A design-note callout on the edge reads: shed load at the edge — backpressure + budgets beat a melted queue. Arrows labelled retrieve and context loop between the orchestrator and the retrieval stack; a notes strip reads: Every box owns one job · every arrow has a timeout, a retry budget and a metric · if it can fail silently, it will." width="1150" height="620">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/blueprint-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/blueprint.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/blueprint-still.svg?v=20270101">
+  <img src="assets/light/blueprint.svg?v=20270101" alt="The Blueprint — a systems-lab architecture map of a grounded AI system in four bands. 01 · EDGE: Auth, rate limits and request budgets. Shed load at the edge with backpressure before a slow model melts the queue. | 02 · CONTROL: Orchestrator, LLM gateway and guardrails. Plan, act, observe — with model fallbacks and PII, policy and citation checks before anything ships. | 03 · DATA: Hybrid index, hybrid retrieval, reranker. Tools sit beside the orchestrator; BM25 and vectors fuse, rerank, and return context with receipts. | 04 · LEARN: Observability, eval harness, ship gate. Every trace carries a cost; every change runs against a golden set; no green evals, no deploy. A design-note callout on the edge reads: shed load at the edge — backpressure + budgets beat a melted queue. Arrows labelled retrieve and context loop between the orchestrator and the retrieval stack; a notes strip reads: Every box owns one job · every arrow has a timeout, a retry budget and a metric · if it can fail silently, it will." width="1150" height="620">
 </picture>
 </div>
 
@@ -122,10 +122,10 @@ I design systems the way I debug them: trace the request end to end, name the bo
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/doctrine-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/doctrine.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/doctrine-still.svg?v=20261231">
-  <img src="assets/light/doctrine.svg?v=20261231" alt="The Design Doctrine — six system design rules on a comic playbook card: 1. REQUIREMENTS FIRST — Define users, SLOs, and the failure modes before drawing a single box; 2. DO THE MATH — Back-of-envelope QPS, storage, tokens and cost — before the whiteboard gets confident; 3. NAME THE TRADE-OFF — Every design buys something and pays for it. Say both out loud, in writing; 4. DESIGN FOR FAILURE — Timeouts, retries with jitter, circuit breakers, graceful degradation — assume every dependency blinks; 5. OBSERVABILITY BY DEFAULT — Metrics, traces and structured logs from day one — if you can&#x27;t see it, you can&#x27;t operate it; 6. BORING CORE, SHARP EDGES — Keep the core simple and proven; put the cleverness only where it earns its keep." width="1150" height="376">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/doctrine-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/doctrine.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/doctrine-still.svg?v=20270101">
+  <img src="assets/light/doctrine.svg?v=20270101" alt="The Design Doctrine — six system design rules on a comic playbook card: 1. REQUIREMENTS FIRST — Define users, SLOs, and the failure modes before drawing a single box; 2. DO THE MATH — Back-of-envelope QPS, storage, tokens and cost — before the whiteboard gets confident; 3. NAME THE TRADE-OFF — Every design buys something and pays for it. Say both out loud, in writing; 4. DESIGN FOR FAILURE — Timeouts, retries with jitter, circuit breakers, graceful degradation — assume every dependency blinks; 5. OBSERVABILITY BY DEFAULT — Metrics, traces and structured logs from day one — if you can&#x27;t see it, you can&#x27;t operate it; 6. BORING CORE, SHARP EDGES — Keep the core simple and proven; put the cleverness only where it earns its keep." width="1150" height="376">
 </picture>
 </div>
 
@@ -142,10 +142,10 @@ I design systems the way I debug them: trace the request end to end, name the bo
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/arsenal-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/arsenal.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/arsenal-still.svg?v=20261231">
-  <img src="assets/light/arsenal.svg?v=20261231" alt="Web Arsenal: Rust (systems &amp; networking), Python (AI &amp; scripting), TypeScript (interfaces &amp; tooling), System Design (blueprints &amp; trade-offs), Distributed Systems (queues · consistency), Linux (servers &amp; TUN/NAT), Docker (reproducible builds), Networking (UDP multipath · L3), RAG (retrieval &amp; evals), Agents (tools &amp; memory)." width="1150" height="470">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/arsenal-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/arsenal.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/arsenal-still.svg?v=20270101">
+  <img src="assets/light/arsenal.svg?v=20270101" alt="Web Arsenal: Rust (systems &amp; networking), Python (AI &amp; scripting), TypeScript (interfaces &amp; tooling), System Design (blueprints &amp; trade-offs), Distributed Systems (queues · consistency), Linux (servers &amp; TUN/NAT), Docker (reproducible builds), Networking (UDP multipath · L3), RAG (retrieval &amp; evals), Agents (tools &amp; memory)." width="1150" height="470">
 </picture>
 </div>
 
@@ -156,31 +156,31 @@ I design systems the way I debug them: trace the request end to end, name the bo
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/city-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/city.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/city-still.svg?v=20261231">
-  <img src="assets/light/city.svg?v=20261231" alt="The City Never Sleeps — a comic night skyline where every building is one week of GitHub contributions; every lit window is a contribution, and a searchlight sweeps from the tallest tower. Contributions: 56 in 369 days, 7 active days, 4-day streak. Busiest day Dec 29, 2026 with 29." width="1150" height="470">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/city-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/city.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/city-still.svg?v=20270101">
+  <img src="assets/light/city.svg?v=20270101" alt="The City Never Sleeps — a comic night skyline where every building is one week of GitHub contributions; every lit window is a contribution, and a searchlight sweeps from the tallest tower. Contributions: 88 in 370 days, 8 active days, 4-day streak. Busiest day Dec 29, 2026 with 29." width="1150" height="470">
 </picture>
 </div>
 
-**56 contributions** · 7 active days · 4-day longest streak · busiest day Dec 29, 2026 — 29 contributions · 369 days tracked. One tower per week, every lit window is a contribution — a quiet year that turned into a sprint. Watch the live graph on [my GitHub profile](https://github.com/Twinion16).
+**88 contributions** · 8 active days · 4-day longest streak · busiest day Dec 29, 2026 — 29 contributions · 370 days tracked. One tower per week, every lit window is a contribution — a quiet year that turned into a sprint. Watch the live graph on [my GitHub profile](https://github.com/Twinion16).
 
 ## ◆ THE DAILY BUGLE — LIVE FROM GITHUB
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/bugle-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/bugle.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/bugle-still.svg?v=20261231">
-  <img src="assets/light/bugle.svg?v=20261231" alt="The Daily Bugle, live headlines — LATEST COMMIT · 0f59c6c · DEC 31: Merge pull request #36 from Twinion16/fix/rtt-jump-speed-estimate | IN THE LAB · NEXT ARC: RAG ENGINE + AGENTS: first look at what comes next | CITY DESK · CONTRIBUTIONS: 56 contributions, a 4-day streak and a 29-contribution day" width="1150" height="208">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/bugle-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/bugle.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/bugle-still.svg?v=20270101">
+  <img src="assets/light/bugle.svg?v=20270101" alt="The Daily Bugle, live headlines — LATEST COMMIT · c3865ca · JAN 1: Merge pull request #42 from Twinion16/fix/m6-runtime-capability-sync | IN THE LAB · NEXT ARC: RAG ENGINE + AGENTS: first look at what comes next | CITY DESK · CONTRIBUTIONS: 88 contributions, a 4-day streak and a 29-contribution day" width="1150" height="208">
 </picture>
 </div>
 
-- **LATEST COMMIT · 0f59c6c · DEC 31** — [*Merge pull request #36 from Twinion16/fix/rtt-jump-speed-estimate*](https://github.com/Twinion16/MultiLink/commit/0f59c6c)
+- **LATEST COMMIT · c3865ca · JAN 1** — [*Merge pull request #42 from Twinion16/fix/m6-runtime-capability-sync*](https://github.com/Twinion16/MultiLink/commit/c3865ca)
 - **IN THE LAB · NEXT ARC** — RAG ENGINE + AGENTS: first look at what comes next
-- **CITY DESK · CONTRIBUTIONS** — 56 contributions, a 4-day streak and a 29-contribution day
+- **CITY DESK · CONTRIBUTIONS** — 88 contributions, a 4-day streak and a 29-contribution day
 
-<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2026-12-31 13:18 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
+<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2027-01-01 14:55 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
 
 ## ◆ SEND A SIGNAL — LET'S BUILD
 
@@ -196,16 +196,16 @@ I design systems the way I debug them: trace the request end to end, name the bo
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/divider-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/divider-still.svg?v=20261231">
-  <img src="assets/light/divider.svg?v=20261231" alt="A silk thread stretches across the page while a small spider crawls along it." width="1150" height="46">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/divider-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/divider-still.svg?v=20270101">
+  <img src="assets/light/divider.svg?v=20270101" alt="A silk thread stretches across the page while a small spider crawls along it." width="1150" height="46">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/footer-still.svg?v=20261231">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg?v=20261231">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/footer-still.svg?v=20261231">
-  <img src="assets/light/footer.svg?v=20261231" alt="Thanks for swinging by! The hero swings across a giant moon above the city. NEXT ISSUE: WHATEVER WE BUILD TOGETHER. Email aradhgoyal1604@gmail.com · GitHub @Twinion16." width="1150" height="340">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/footer-still.svg?v=20270101">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg?v=20270101">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/footer-still.svg?v=20270101">
+  <img src="assets/light/footer.svg?v=20270101" alt="Thanks for swinging by! The hero swings across a giant moon above the city. NEXT ISSUE: WHATEVER WE BUILD TOGETHER. Email aradhgoyal1604@gmail.com · GitHub @Twinion16." width="1150" height="340">
 </picture>
 </div>
 

@@ -1,15 +1,49 @@
 {
   "user": {
     "login": "Twinion16",
-    "name": null,
-    "bio": null,
+    "name": "Aradhy",
+    "bio": "AI engineer · system design · RAG & agents.",
     "followers": 7,
     "following": 5,
-    "public_repos": 3,
+    "public_repos": 4,
     "created_at": "2021-11-28T10:23:32Z",
     "avatar_url": "https://avatars.githubusercontent.com/u/95167696?v=4"
   },
   "repos": [
+    {
+      "name": "MultiLink",
+      "full_name": "Twinion16/MultiLink",
+      "description": "MultiLink: Windows 11 multi-WAN internet bonding prototype (UDP multipath tunnel, Noise IKpsk2, Linux TUN/NAT server)",
+      "html_url": "https://github.com/Twinion16/MultiLink",
+      "homepage": null,
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 4,
+      "size_kb": 2173,
+      "topics": [],
+      "created_at": "2026-12-29T11:45:21Z",
+      "pushed_at": "2027-01-01T14:30:43Z",
+      "updated_at": "2026-12-29T15:20:08Z",
+      "private": false
+    },
+    {
+      "name": "pastepigeon",
+      "full_name": "Twinion16/pastepigeon",
+      "description": "PastePigeon - One clipboard. All your devices. Open-source universal clipboard and device-sharing ecosystem.",
+      "html_url": "https://github.com/Twinion16/pastepigeon",
+      "homepage": null,
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "size_kb": 226,
+      "topics": [],
+      "created_at": "2027-01-01T06:58:03Z",
+      "pushed_at": "2027-01-01T08:24:49Z",
+      "updated_at": "2027-01-01T08:01:17Z",
+      "private": false
+    },
     {
       "name": "Twinion16",
       "full_name": "Twinion16/Twinion16",
@@ -20,7 +54,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "size_kb": 0,
+      "size_kb": 517,
       "topics": [
         "comic",
         "github-profile",
@@ -29,25 +63,8 @@
         "svg"
       ],
       "created_at": "2026-12-31T12:28:43Z",
-      "pushed_at": "2026-12-31T13:17:48Z",
+      "pushed_at": "2026-12-31T13:18:09Z",
       "updated_at": "2026-12-31T12:33:11Z",
-      "private": false
-    },
-    {
-      "name": "MultiLink",
-      "full_name": "Twinion16/MultiLink",
-      "description": "MultiLink: Windows 11 multi-WAN internet bonding prototype (UDP multipath tunnel, Noise IKpsk2, Linux TUN/NAT server)",
-      "html_url": "https://github.com/Twinion16/MultiLink",
-      "homepage": null,
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 1,
-      "size_kb": 1969,
-      "topics": [],
-      "created_at": "2026-12-29T11:45:21Z",
-      "pushed_at": "2026-12-31T13:08:03Z",
-      "updated_at": "2026-12-29T15:20:08Z",
       "private": false
     },
     {
@@ -71,33 +88,215 @@
   "commits": {
     "MultiLink": [
       {
-        "sha": "0f59c6c",
-        "message": "Merge pull request #36 from Twinion16/fix/rtt-jump-speed-estimate",
-        "date": "2026-12-31T08:58:31Z"
+        "sha": "c3865ca",
+        "message": "Merge pull request #42 from Twinion16/fix/m6-runtime-capability-sync",
+        "date": "2027-01-01T11:03:18Z"
       },
       {
-        "sha": "42d5365",
-        "message": "Propose ADR-0058 and record the measurements",
-        "date": "2026-12-31T02:25:44Z"
+        "sha": "c2922e1",
+        "message": "fix(desktop): refresh capabilities when background service availability changes",
+        "date": "2027-01-01T10:57:25Z"
       },
       {
-        "sha": "7032fd0",
-        "message": "Keep the speed of a link when its delay jumps",
-        "date": "2026-12-31T02:21:02Z"
+        "sha": "2da2708",
+        "message": "Merge pull request #39 from Twinion16/feat/m6-settings-diagnostics",
+        "date": "2027-01-01T09:56:10Z"
       },
       {
-        "sha": "be8c655",
-        "message": "Merge pull request #35 from Twinion16/feat/m5-linux-deploy",
-        "date": "2026-12-30T23:41:32Z"
+        "sha": "3092b79",
+        "message": "M6 review: harden diagnostic redaction, CSP, and CM-014 telemetry labels",
+        "date": "2027-01-01T07:25:44Z"
       },
       {
-        "sha": "4f17f45",
-        "message": "Test new keys, and report a failed restart clearly",
-        "date": "2026-12-30T23:31:12Z"
+        "sha": "13761b9",
+        "message": "docs: reconcile top-level MILESTONES status and M6 summary with section 9.2",
+        "date": "2027-01-01T06:23:45Z"
       }
     ]
   },
   "events": [
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T14:30:46Z",
+      "payload": {
+        "action": "opened",
+        "number": 45,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T13:17:11Z",
+      "payload": {
+        "action": "opened",
+        "number": 44,
+        "title": null
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T09:59:35Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/feat/m2-protocol-fuzzing"
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T12:04:01Z",
+      "payload": {
+        "action": "opened",
+        "number": 43,
+        "title": null
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T07:46:34Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/feat/m2-protocol-fuzzing"
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T11:03:19Z",
+      "payload": {
+        "action": "merged",
+        "number": 42,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T10:57:51Z",
+      "payload": {
+        "action": "opened",
+        "number": 42,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T10:19:20Z",
+      "payload": {
+        "action": "opened",
+        "number": 41,
+        "title": null
+      }
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "Twinion16/pastepigeon",
+      "created_at": "2027-01-01T08:01:13Z",
+      "payload": {
+        "ref_type": "branch",
+        "ref": "main"
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T09:56:11Z",
+      "payload": {
+        "action": "merged",
+        "number": 39,
+        "title": null
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T06:24:17Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/feat/m6-settings-diagnostics"
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/pastepigeon",
+      "created_at": "2027-01-01T08:09:47Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/main"
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T05:06:50Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/feat/m6-settings-diagnostics"
+      }
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2027-01-01T06:21:37Z",
+      "payload": {
+        "size": 0,
+        "ref": "refs/heads/feat/m2-protocol-fuzzing"
+      }
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "Twinion16/Twinion16",
+      "created_at": "2026-12-31T12:28:51Z",
+      "payload": {
+        "ref_type": "branch",
+        "ref": "main"
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2026-12-31T15:30:52Z",
+      "payload": {
+        "action": "merged",
+        "number": 38,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2026-12-31T15:30:29Z",
+      "payload": {
+        "action": "merged",
+        "number": 37,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2026-12-31T14:22:24Z",
+      "payload": {
+        "action": "opened",
+        "number": 39,
+        "title": null
+      }
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "Twinion16/MultiLink",
+      "created_at": "2026-12-31T13:49:17Z",
+      "payload": {
+        "action": "opened",
+        "number": 38,
+        "title": null
+      }
+    },
     {
       "type": "PullRequestEvent",
       "repo": "Twinion16/MultiLink",
@@ -356,5 +555,5 @@
       "payload": {}
     }
   ],
-  "fetched_at": "2026-12-31T13:18:04+00:00"
+  "fetched_at": "2027-01-01T14:55:44+00:00"
 }
