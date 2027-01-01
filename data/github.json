@@ -3,28 +3,34 @@
     "login": "Twinion16",
     "name": "Aradhy",
     "bio": "AI engineer · system design · RAG & agents.",
-    "followers": 7,
-    "following": 5,
+    "followers": 8,
+    "following": 6,
     "public_repos": 4,
     "created_at": "2021-11-28T10:23:32Z",
     "avatar_url": "https://avatars.githubusercontent.com/u/95167696?v=4"
   },
   "repos": [
     {
-      "name": "MultiLink",
-      "full_name": "Twinion16/MultiLink",
-      "description": "MultiLink: Windows 11 multi-WAN internet bonding prototype (UDP multipath tunnel, Noise IKpsk2, Linux TUN/NAT server)",
-      "html_url": "https://github.com/Twinion16/MultiLink",
+      "name": "Twinion16",
+      "full_name": "Twinion16/Twinion16",
+      "description": "AI engineer - RAG and agents - systems builder. Profile README: hand-coded SVG comic issue, symbiote dark mode, live GitHub data.",
+      "html_url": "https://github.com/Twinion16/Twinion16",
       "homepage": null,
-      "language": "Rust",
+      "language": "Python",
       "stars": 0,
       "forks": 0,
-      "open_issues": 4,
-      "size_kb": 2173,
-      "topics": [],
-      "created_at": "2026-12-29T11:45:21Z",
-      "pushed_at": "2027-01-01T14:30:43Z",
-      "updated_at": "2026-12-29T15:20:08Z",
+      "open_issues": 0,
+      "size_kb": 549,
+      "topics": [
+        "comic",
+        "github-profile",
+        "profile-readme",
+        "python",
+        "svg"
+      ],
+      "created_at": "2026-12-31T12:28:43Z",
+      "pushed_at": "2027-01-01T16:32:12Z",
+      "updated_at": "2026-12-31T12:33:11Z",
       "private": false
     },
     {
@@ -40,31 +46,25 @@
       "size_kb": 226,
       "topics": [],
       "created_at": "2027-01-01T06:58:03Z",
-      "pushed_at": "2027-01-01T08:24:49Z",
+      "pushed_at": "2027-01-01T16:25:35Z",
       "updated_at": "2027-01-01T08:01:17Z",
       "private": false
     },
     {
-      "name": "Twinion16",
-      "full_name": "Twinion16/Twinion16",
-      "description": "AI engineer - RAG and agents - systems builder. Profile README: hand-coded SVG comic issue, symbiote dark mode, live GitHub data.",
-      "html_url": "https://github.com/Twinion16/Twinion16",
+      "name": "MultiLink",
+      "full_name": "Twinion16/MultiLink",
+      "description": "MultiLink: Windows 11 multi-WAN internet bonding prototype (UDP multipath tunnel, Noise IKpsk2, Linux TUN/NAT server)",
+      "html_url": "https://github.com/Twinion16/MultiLink",
       "homepage": null,
-      "language": "Python",
+      "language": "Rust",
       "stars": 0,
       "forks": 0,
-      "open_issues": 0,
-      "size_kb": 517,
-      "topics": [
-        "comic",
-        "github-profile",
-        "profile-readme",
-        "python",
-        "svg"
-      ],
-      "created_at": "2026-12-31T12:28:43Z",
-      "pushed_at": "2026-12-31T13:18:09Z",
-      "updated_at": "2026-12-31T12:33:11Z",
+      "open_issues": 4,
+      "size_kb": 2196,
+      "topics": [],
+      "created_at": "2026-12-29T11:45:21Z",
+      "pushed_at": "2027-01-01T14:30:43Z",
+      "updated_at": "2026-12-29T15:20:08Z",
       "private": false
     },
     {
@@ -555,5 +555,5 @@
       "payload": {}
     }
   ],
-  "fetched_at": "2027-01-01T14:55:44+00:00"
+  "fetched_at": "2027-01-01T16:32:26+00:00"
 }
