@@ -42,8 +42,8 @@ featured:
   tagline: "MANY LINKS. ONE UNBREAKABLE WEB."
   bullets:
     - "Bonds Wi-Fi, Ethernet and USB tethering into one Windows 11 interface"
-    - "Encrypted UDP multipath — Noise IKpsk2, WDRR scheduler, 4096-bit replay window"
-    - "Rust workspace with 237 tests, a 12-scenario simulator (92/92 checks) and strict CI"
+    - "Noise IKpsk2 UDP multipath, WDRR scheduler, 4096-bit replay window"
+    - "Rust workspace: 237 tests, 12-scenario simulator (92/92 checks), strict CI"
   stats_line: "RUST · 237 TESTS · 92/92 SIM CHECKS · CI ENFORCED"
   stats_note: "Dec 2026 snapshot"
 
@@ -51,11 +51,13 @@ teasers:
   - kind: rag
     issue: "02"
     title: RAG ENGINE
+    line: "Retrieval that cites its sources — hybrid search, honest evals."
     subtitle: "Retrieval that reads between the lines — hybrid search, grounded answers, honest evals."
     status: "IN DEVELOPMENT"
   - kind: agents
     issue: "03"
     title: AGENTS
+    line: "Planning, memory and guarded actions that know their limits."
     subtitle: "Tools that act on what they find — planning, memory and guarded actions."
     status: "IN DEVELOPMENT"
 
@@ -108,7 +110,7 @@ stack:
     icon: typescript
   - name: System Design
     group: systems
-    role: blueprints & trade-offs
+    role: design & trade-offs
     icon: arch
   - name: Distributed Systems
     group: systems

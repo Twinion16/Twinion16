@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Build every SVG asset, README.md and preview/index.html.
+"""Build every SVG asset, README.md and preview/index.html (v2 "Director's Cut").
 
 Sources of truth:
-  profile.yml          hand-written copy, stack, links
-  data/github.json     live repo + commit data (scripts/fetch_data.py)
+  profile.yml              hand-written copy, stack, links
+  data/github.json         live repo + commit data (scripts/fetch_data.py)
   data/contributions.json  live contribution calendar
+
+Every scene is drawn natively at 864 px wide so it lands 1:1 in GitHub's
+README column (846 px at a 1440 px viewport) instead of being scaled down.
 """
 from __future__ import annotations
 
 import html
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,37 +21,44 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_meta import compute_stats, find_repo, fmt_day, load_data, load_profile  # noqa: E402
-from scene_hero import build_hero  # noqa: E402
-from scene_misc import build_bugle, build_divider, build_footer, build_radar  # noqa: E402
-from scene_system import build_blueprint, build_doctrine  # noqa: E402
-from scene_web import build_arsenal, build_city  # noqa: E402
-from scene_work import build_cover, build_teaser  # noqa: E402
+from scene_masthead import build_masthead, build_radar  # noqa: E402
+from scene_misc2 import build_bugle2, build_footer2  # noqa: E402
+from scene_system2 import build_blueprint, build_doctrine  # noqa: E402
+from scene_web2 import build_arsenal2, build_city2  # noqa: E402
+from scene_work2 import build_bench, build_cover  # noqa: E402
 from svgkit import THEMES  # noqa: E402
 
 DIMS = {
-    "hero": (1150, 500),
-    "radar": (1150, 128),
-    "cover": (1150, 540),
-    "teaser-rag": (392, 210),
-    "teaser-agents": (392, 210),
-    "blueprint": (1150, 620),
-    "doctrine": (1150, 376),
-    "arsenal": (1150, 470),
-    "city": (1150, 470),
-    "bugle": (1150, 208),
-    "divider": (1150, 46),
-    "footer": (1150, 340),
+    "masthead": (864, 420),
+    "radar": (864, 106),
+    "cover": (864, 428),
+    "bench": (864, 98),
+    "blueprint": (864, 560),
+    "doctrine": (864, 360),
+    "arsenal": (864, 390),
+    "city": (864, 372),
+    "bugle": (864, 176),
+    "footer": (864, 300),
 }
-ORDER = ["hero", "radar", "cover", "teaser-rag", "teaser-agents", "blueprint", "doctrine",
-         "arsenal", "city", "bugle", "divider", "footer"]
-# assets actually referenced by README.md (divider is used too)
-README_ASSETS = ["hero", "divider", "radar", "cover", "teaser-rag", "teaser-agents", "blueprint", "doctrine",
-                 "arsenal", "city", "bugle", "footer"]
+ORDER = ["masthead", "radar", "cover", "bench", "blueprint", "doctrine", "arsenal", "city", "bugle", "footer"]
+README_ASSETS = list(ORDER)
 
 
 # ---------------------------------------------------------------------------
 # Context: everything derived from profile.yml + live data
 # ---------------------------------------------------------------------------
+
+def short_commit(msg: str, limit: int = 44) -> str:
+    """Compact a commit subject for the headline column without losing its meaning."""
+    m = re.match(r"Merge pull request #(\d+) from \S+", msg)
+    if m:
+        return f"Merge PR #{m.group(1)}"
+    msg = " ".join(msg.split())
+    if len(msg) <= limit:
+        return msg
+    cut = msg[:limit].rsplit(" ", 1)[0].rstrip(" ,-–—:")
+    return cut + "…"
+
 
 def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
     stats = compute_stats(contrib)
@@ -62,8 +73,8 @@ def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
     headlines = []
     if latest:
         headlines.append({
-            "kicker": f"LATEST COMMIT · {latest['sha']} · {fmt_day(latest['date'][:10], with_year=False).upper()}",
-            "headline": latest["message"],
+            "kicker": f"LATEST COMMIT · {latest['sha']}",
+            "headline": short_commit(latest["message"]),
         })
     else:
         headlines.append({"kicker": "LATEST COMMIT", "headline": f"{feat['title']}: new commits landing soon"})
@@ -71,7 +82,7 @@ def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
     if b:
         headlines.append({
             "kicker": "CITY DESK · CONTRIBUTIONS",
-            "headline": f"{stats['total']} contributions, a {stats['streak']}-day streak and a {b['count']}-contribution day",
+            "headline": f"{stats['total']} contributions, a {stats['streak']}-day streak and a {b['count']}-commit day",
         })
     else:
         headlines.append({"kicker": "CITY DESK · CONTRIBUTIONS", "headline": "The city is quiet... for now"})
@@ -94,10 +105,15 @@ def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
     cover_proj = {
         "issue": feat["issue"], "title": feat["title"], "tagline": feat["tagline"],
         "bullets": feat["bullets"], "stats_line": feat["stats_line"],
+        "stats_note": feat.get("stats_note", ""), "repo": feat["repo"],
     }
+    bench_items = [
+        {"issue": tz["issue"], "title": tz["title"], "line": tz.get("line") or tz["subtitle"]}
+        for tz in teasers
+    ]
     return {
         "stats": stats, "repo": repo, "commits": commits, "latest": latest,
-        "headlines": headlines, "ticker": ticker, "cover_proj": cover_proj,
+        "headlines": headlines, "ticker": ticker, "cover_proj": cover_proj, "bench_items": bench_items,
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "built_day": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
@@ -107,20 +123,19 @@ def alt_for(name: str, prof: dict, ctx: dict) -> str:
     stats = ctx["stats"]
     b = stats["busiest"]
     cover = ctx["cover_proj"]
-    if name == "hero":
-        return (f"{prof['name'].title()} — {prof['tagline']}. Comic-book masthead: a spider-hero swings on silk "
-                f"above a city skyline while the name {prof['name']} hangs from threads. {prof['positioning']} "
-                "Light mode wears the classic red-and-blue suit; dark mode switches to the black symbiote suit.")
+    if name == "masthead":
+        return (f"{prof['name'].title()} — {prof['tagline']}. Comic-book masthead: the name {prof['name']} in giant display type "
+                f"beside a swinging spider-hero, a yellow sun and a THWIP! burst. Ribbon: {prof['tagline']}. "
+                f"{prof['one_liner']} {prof['positioning']} Light mode wears the classic red-and-blue suit; dark mode switches "
+                "to the black symbiote suit.")
     if name == "radar":
         return "On the radar right now — " + " | ".join(f"{it['label']}: {it['text']}" for it in prof["now"])
     if name == "cover":
         return (f"{cover['title']} — Issue #{cover['issue']} comic cover. {cover['tagline']} "
                 + " ".join(cover["bullets"]) + f" {cover['stats_line']}.")
-    if name.startswith("teaser-"):
-        kind = name.split("-", 1)[1]
-        for tz in prof["teasers"]:
-            if tz["kind"] == kind:
-                return f"{tz['title']} — Issue #{tz['issue']} teaser cover ({tz['status']}). {tz['subtitle']}"
+    if name == "bench":
+        return ("Next arc — in the lab: "
+                + " | ".join(f"Issue #{it['issue']} {it['title']}: {it['line']}" for it in ctx["bench_items"]))
     if name == "blueprint":
         sd = prof["system_design"]
         bands = " | ".join(f"{it['label']}: {it['text']}" for it in sd["flow"])
@@ -142,11 +157,9 @@ def alt_for(name: str, prof: dict, ctx: dict) -> str:
                 "every lit window is a contribution, and a searchlight sweeps from the tallest tower." + s)
     if name == "bugle":
         return "The Daily Bugle, live headlines — " + " | ".join(f"{h['kicker']}: {h['headline']}" for h in ctx["headlines"])
-    if name == "divider":
-        return "A silk thread stretches across the page while a small spider crawls along it."
     if name == "footer":
         return (f"Thanks for swinging by! The hero swings across a giant moon above the city. {prof['footer_line']}. "
-                f"Email {prof['email']} · GitHub @{prof['handle']}.")
+                f"Email {prof['email']} · GitHub @{prof['handle']}. {prof['footer_note']}")
     return name
 
 
@@ -155,34 +168,27 @@ def alt_for(name: str, prof: dict, ctx: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def build_svg(name: str, theme: dict, still: bool, prof: dict, ctx: dict) -> str:
-    if name == "hero":
-        return build_hero(theme, still=still, name=prof["name"], tagline=prof["tagline"], positioning=prof["positioning"])
+    if name == "masthead":
+        return build_masthead(theme, still=still, name=prof["name"], tagline=prof["tagline"], positioning=prof["positioning"])
     if name == "radar":
         return build_radar(theme, prof["now"], still=still)
     if name == "cover":
         return build_cover(theme, ctx["cover_proj"], still=still)
-    if name.startswith("teaser-"):
-        kind = name.split("-", 1)[1]
-        for tz in prof["teasers"]:
-            if tz["kind"] == kind:
-                return build_teaser(theme, tz["kind"], tz["issue"], tz["title"], tz["subtitle"],
-                                    tz.get("status", "IN DEVELOPMENT"), still=still)
-        raise KeyError(name)
+    if name == "bench":
+        return build_bench(theme, ctx["bench_items"], still=still)
     if name == "blueprint":
         return build_blueprint(theme, prof["system_design"], still=still)
     if name == "doctrine":
         return build_doctrine(theme, prof["system_design"], still=still)
     if name == "arsenal":
-        return build_arsenal(theme, prof["stack"], still=still)
+        return build_arsenal2(theme, prof["stack"], still=still)
     if name == "city":
-        return build_city(theme, ctx["stats"], still=still)
+        return build_city2(theme, ctx["stats"], still=still)
     if name == "bugle":
-        return build_bugle(theme, ctx["headlines"], ctx["ticker"], still=still)
-    if name == "divider":
-        return build_divider(theme, still=still)
+        return build_bugle2(theme, ctx["headlines"], ctx["ticker"], still=still)
     if name == "footer":
-        return build_footer(theme, still=still, footer_line=prof["footer_line"], footer_note=prof["footer_note"],
-                            email=prof["email"], handle=prof["handle"])
+        return build_footer2(theme, still=still, footer_line=prof["footer_line"], footer_note=prof["footer_note"],
+                             email=prof["email"], handle=prof["handle"])
     raise KeyError(name)
 
 
@@ -228,11 +234,8 @@ def pic(name: str, alt: str, tag: str, prefix: str = "", bust: bool = True) -> s
 
 
 def intro_md(prof: dict, ctx: dict) -> str:
-    return (
-        "**Many strands. One web.** I'm Aradhy — an AI engineer who designs systems end to end: bonding networks in Rust, "
-        "grounding retrieval in evals, and giving agents guardrails. Currently building **MultiLink**: multipath internet "
-        "bonding for Windows 11, with **RAG engines** and **agents** on the bench in the lab."
-    )
+    return ("**Many strands. One web.** I'm Aradhy — an AI engineer who designs systems end to end: bonding networks "
+            "in Rust, grounding retrieval in evals, and giving agents guardrails.")
 
 
 def links_md(prof: dict) -> str:
@@ -253,12 +256,16 @@ def city_line(ctx: dict) -> str:
     return " · ".join(parts) + "."
 
 
+def city_remark(ctx: dict, gh_url: str) -> str:
+    return f"One tower per week, every lit window is a contribution — [live graph on GitHub]({gh_url})."
+
+
 def sd_flow_lines(prof: dict) -> list[str]:
     return [f"- **{f['label']}** — {f['text']}" for f in prof["system_design"]["flow"]]
 
 
-def sd_doctrine_lines(prof: dict) -> list[str]:
-    return [f"{i + 1}. **{it['title']}** — {it['text']}" for i, it in enumerate(prof["system_design"]["doctrine"])]
+def doctrine_breath(prof: dict) -> str:
+    return " · ".join(it["title"].capitalize() for it in prof["system_design"]["doctrine"]) + "."
 
 
 def stack_lines(prof: dict) -> list[str]:
@@ -291,54 +298,36 @@ def bugle_bullets(ctx: dict) -> list[str]:
 def render_readme(prof: dict, ctx: dict, tag: str) -> str:
     feat = prof["featured"]
     repo = ctx["repo"]
-    teasers = prof["teasers"]
     alt = {n: alt_for(n, prof, ctx) for n in ORDER}
     mail = f"mailto:{prof['email']}?subject=Signal%20from%20GitHub"
     gh_url = f"https://github.com/{prof['github']}"
     repo_url = repo.get("html_url") or f"https://github.com/{prof['github']}/{feat['repo']}"
-    b = ctx["stats"]["busiest"]
 
     dossier = "\n\n".join(f"**{d['kicker']}** {d['text']}" for d in prof["dossier"])
-    t_rag, t_agents = teasers[0], teasers[1]
-    teaser_bits = "\n".join(
-        f"- **ISSUE #{t['issue']} · {t['title']}** *({t.get('status', 'IN DEVELOPMENT').lower()})* — {t['subtitle']}"
-        for t in teasers
-    )
     feat_bullets = "\n".join(f"- {x}" for x in feat["bullets"])
     sd = prof["system_design"]
     sd_flow_md = "\n".join(sd_flow_lines(prof))
-    sd_doctrine_md = "\n".join(sd_doctrine_lines(prof))
     stack_md = "\n".join(stack_lines(prof))
     bugle_md = "\n".join(bugle_bullets(ctx))
-    city_remark = (
-        "One tower per week, every lit window is a contribution — "
-        + ("a quiet year that turned into a sprint." if b and b["count"] >= 10 else "a year in the making.")
-        + f" Watch the live graph on [my GitHub profile]({gh_url})."
-    )
+    breath = doctrine_breath(prof)
 
     return f"""<!-- ═══════════════════════════════════════════════════════════════════════
-     TWINION16 · SPIDER-VERSE PROFILE · ISSUE #00 — THE ORIGIN
+     TWINION16 · SPIDER-VERSE PROFILE · ISSUE #00 — THE ORIGIN (Director's Cut)
      Generated from profile.yml + live GitHub data by scripts/build.py.
      No screenshots, no Canva — hand-coded SVG and real text.
      With great power comes great version control.
      ═══════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-{pic("hero", alt["hero"], tag)}
+<a href="{gh_url}">{pic("masthead", alt["masthead"], tag)}</a>
 </div>
 
 <div align="center">
-
-**`{prof['tagline']}`**
 
 {intro_md(prof, ctx)}
 
 {links_md(prof)}
 
-</div>
-
-<div align="center">
-{pic("divider", alt["divider"], tag)}
 </div>
 
 ## ◆ THE ORIGIN — WHO IS ARADHY?
@@ -369,15 +358,11 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 <sub><code>Rust</code> · 237 tests · 12/12 simulator scenarios · 92/92 checks · clippy + cargo-deny in CI · {feat['stats_note']} · <b><a href="{repo_url}">Read the source →</a></b></sub>
 
-### 🧪 NEXT ARC — IN THE LAB
-
 <div align="center">
-{pic("teaser-rag", alt["teaser-rag"], tag)} &nbsp; {pic("teaser-agents", alt["teaser-agents"], tag)}
+{pic("bench", alt["bench"], tag)}
 </div>
 
-{teaser_bits}
-
-> *Covers shown are in-development teasers — no fake launches and no inflated numbers. When they ship, they get a real Issue #{feat['issue']}-style cover.*
+<sub>🧪 In the lab: RAG Engine and Agents are in development — real work in progress, no fake launches. When they ship, they get a real cover.</sub>
 
 ## ◆ SYSTEMS LAB — BLUEPRINTS & TRADE-OFFS
 
@@ -387,15 +372,19 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 {sd['lead']}
 
+<details>
+<summary><b>🧭 TRACE THE REQUEST — the four bands in plain text</b></summary>
+<br>
+
 {sd_flow_md}
+
+</details>
 
 <div align="center">
 {pic("doctrine", alt["doctrine"], tag)}
 </div>
 
-{sd_doctrine_md}
-
-<sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub>
+**The playbook in one breath:** {breath} <sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub>
 
 ## ◆ WEB ARSENAL — TOOLS OF THE TRADE
 
@@ -405,15 +394,13 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 {stack_md}
 
-## ◆ THE CITY NEVER SLEEPS — CONTRIBUTION SKYLINE
+## ◆ LIVE FROM GITHUB — THE CITY & THE BUGLE
 
 <div align="center">
 {pic("city", alt["city"], tag)}
 </div>
 
-{city_line(ctx)} {city_remark}
-
-## ◆ THE DAILY BUGLE — LIVE FROM GITHUB
+{city_line(ctx)} {city_remark(ctx, gh_url)}
 
 <div align="center">
 {pic("bugle", alt["bugle"], tag)}
@@ -436,11 +423,10 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 </div>
 
 <div align="center">
-{pic("divider", alt["divider"], tag)}
 {pic("footer", alt["footer"], tag)}
 </div>
 
-<sub>Fonts: Bangers, Dela Gothic One, Space Grotesk, JetBrains Mono (SIL OFL) · icons: Simple Icons (CC0) · artwork: hand-coded SVG, embedded as subsets.</sub>
+<sub>Fonts: Anton, Bangers, Space Grotesk, JetBrains Mono (SIL OFL) · icons: Simple Icons (CC0) · artwork: hand-coded SVG, embedded as subsets.</sub>
 
 <!-- 🕷️ Raw-HTML reader spotted. Fun facts: this page is rebuilt from profile.yml + live GitHub data;
      the hero swings with SMIL, the skyline has one tower per week, and dark mode is the symbiote suit.
@@ -489,21 +475,14 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
     alt = {n: alt_for(n, prof, ctx) for n in ORDER}
     mail = f"mailto:{prof['email']}?subject=Signal%20from%20GitHub"
     gh_url = f"https://github.com/{prof['github']}"
-    teasers = prof["teasers"]
     dossier_html = "\n".join(f"<p><strong>{html.escape(d['kicker'])}</strong> {html.escape(d['text'])}</p>" for d in prof["dossier"])
     feat_bullets = "\n".join(f"<li>{html.escape(x)}</li>" for x in feat["bullets"])
-    teaser_lis = "\n".join(
-        f"<li><strong>ISSUE #{t['issue']} · {html.escape(t['title'])}</strong> <em>({t.get('status', 'IN DEVELOPMENT').lower()})</em> — {html.escape(t['subtitle'])}</li>"
-        for t in teasers
-    )
     stack_lis = "\n".join(f"<li>{ln[2:].replace('**', '').replace('*', '')}</li>" for ln in stack_lines(prof))
     sd = prof["system_design"]
     sd_flow_html = "\n".join(
         f"<li><strong>{html.escape(f['label'])}</strong> — {html.escape(f['text'])}</li>" for f in sd["flow"]
     )
-    sd_doctrine_html = "\n".join(
-        f"<li><strong>{html.escape(it['title'])}</strong> — {html.escape(it['text'])}</li>" for it in sd["doctrine"]
-    )
+    breath = html.escape(doctrine_breath(prof))
     bugle_lis = []
     for i, b in enumerate(bugle_bullets(ctx)):
         h = ctx["headlines"][i]
@@ -515,9 +494,8 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
         else:
             bugle_lis.append(f"<li><strong>{html.escape(h['kicker'])}</strong> — {html.escape(h['headline'])}</li>")
     bugle_lis_html = "\n".join(bugle_lis)
-    city_remark = ("One tower per week, every lit window is a contribution — "
-                   + ("a quiet year that turned into a sprint." if ctx["stats"]["busiest"] and ctx["stats"]["busiest"]["count"] >= 10 else "a year in the making.")
-                   + f' Watch the live graph on <a href="{gh_url}">my GitHub profile</a>.')
+    city_txt = city_line(ctx).replace("**", "")
+    city_rm = f'One tower per week, every lit window is a contribution — <a href="{gh_url}">live graph on GitHub</a>.'
 
     return f"""<!doctype html>
 <html lang="en">
@@ -532,17 +510,12 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 <article class="markdown-body">
 
 <div class="center">
-{p("hero")}
+<a href="{gh_url}">{p("masthead")}</a>
 </div>
 
 <div class="center">
-<p><strong><code>{html.escape(prof['tagline'])}</code></strong></p>
-<p>{html.escape(intro_md(prof, ctx)).replace('**', '')}</p>
+<p>{html.escape(intro_md(prof, ctx)).replace("**", "")}</p>
 <p><a href="{mail}"><strong>✉ EMAIL</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a></p>
-</div>
-
-<div class="center">
-{p("divider")}
 </div>
 
 <h2>◆ THE ORIGIN — WHO IS ARADHY?</h2>
@@ -569,30 +542,26 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 </ul>
 <p><sub><code>Rust</code> · 237 tests · 12/12 simulator scenarios · 92/92 checks · clippy + cargo-deny in CI · {html.escape(feat['stats_note'])} · <b><a href="{repo_url}">Read the source →</a></b></sub></p>
 
-<h3>🧪 NEXT ARC — IN THE LAB</h3>
 <div class="center">
-{p("teaser-rag")} &nbsp; {p("teaser-agents")}
+{p("bench")}
 </div>
-<ul>
-{teaser_lis}
-</ul>
-<blockquote><p><em>Covers shown are in-development teasers — no fake launches and no inflated numbers. When they ship, they get a real Issue #{feat['issue']}-style cover.</em></p></blockquote>
+<p><sub>🧪 In the lab: RAG Engine and Agents are in development — real work in progress, no fake launches. When they ship, they get a real cover.</sub></p>
 
 <h2>◆ SYSTEMS LAB — BLUEPRINTS &amp; TRADE-OFFS</h2>
 <div class="center">
 {p("blueprint")}
 </div>
 <p>{html.escape(sd['lead'])}</p>
+<details>
+<summary>🧭 TRACE THE REQUEST — the four bands in plain text</summary>
 <ul>
 {sd_flow_html}
 </ul>
+</details>
 <div class="center">
 {p("doctrine")}
 </div>
-<ol>
-{sd_doctrine_html}
-</ol>
-<p><sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub></p>
+<p><strong>The playbook in one breath:</strong> {breath} <sub>🧭 The blueprint is the reference path; every project I ship gets its own ADRs, trade-offs and evals.</sub></p>
 
 <h2>◆ WEB ARSENAL — TOOLS OF THE TRADE</h2>
 <div class="center">
@@ -602,13 +571,11 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 {stack_lis}
 </ul>
 
-<h2>◆ THE CITY NEVER SLEEPS — CONTRIBUTION SKYLINE</h2>
+<h2>◆ LIVE FROM GITHUB — THE CITY &amp; THE BUGLE</h2>
 <div class="center">
 {p("city")}
 </div>
-<p>{html.escape(city_line(ctx)).replace('**', '')} {city_remark}</p>
-
-<h2>◆ THE DAILY BUGLE — LIVE FROM GITHUB</h2>
+<p>{html.escape(city_txt)} {city_rm}</p>
 <div class="center">
 {p("bugle")}
 </div>
@@ -625,11 +592,10 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 </div>
 
 <div class="center">
-{p("divider")}
 {p("footer")}
 </div>
 
-<p><sub>Fonts: Bangers, Dela Gothic One, Space Grotesk, JetBrains Mono (SIL OFL) · icons: Simple Icons (CC0) · artwork: hand-coded SVG, embedded as subsets.</sub></p>
+<p><sub>Fonts: Anton, Bangers, Space Grotesk, JetBrains Mono (SIL OFL) · icons: Simple Icons (CC0) · artwork: hand-coded SVG, embedded as subsets.</sub></p>
 
 </article>
 </body>
@@ -669,7 +635,7 @@ def main() -> None:
     print(f"\nTotal on disk: {total / 1024:.1f} KB across {len(sizes)} SVGs")
     print(f"README weight per view (light animated): {view_anim / 1024:.1f} KB | (still / reduced motion): {view_still / 1024:.1f} KB")
     print(f"Cache-bust tag: v={tag} · build {ctx['built_at']}")
-    print("background: hero · radar · cover · teasers · blueprint · doctrine · arsenal · city · bugle · divider · footer")
+    print("background: masthead · radar · cover · bench · blueprint · doctrine · arsenal · city · bugle · footer")
 
 
 if __name__ == "__main__":

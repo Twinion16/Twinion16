@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "fonts" / "src"
 
 GF = {
+    "anton": ("Anton", 400),
     "bangers": ("Bangers", 400),
     "delagothic": ("Dela Gothic One", 400),
     "spacegrotesk500": ("Space Grotesk", 500),

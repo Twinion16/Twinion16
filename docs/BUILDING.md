@@ -9,10 +9,15 @@ subsets into the SVGs).
 profile.yml          ← you edit this (copy, stack, links)
 data/*.json          ← fetched by scripts/fetch_data.py (live numbers)
 scripts/             ← scene builders + orchestrator
-assets/{light,dark}  ← generated: 12 scenes × 2 themes × {animated, still} = 48 SVGs
+assets/{light,dark}  ← generated: 10 scenes × 2 themes × {animated, still} = 40 SVGs
 README.md            ← generated
 preview/index.html   ← generated local preview with GitHub-ish styling
 ```
+
+The current design is the v2 **"Director's Cut"** (tag `v1-systems-lab` keeps the
+previous 12-scene, 1150 px layout for rollback: `git reset --hard v1-systems-lab`).
+Every v2 scene is drawn natively at **864 px wide**, so it lands ~1:1 in GitHub's
+README column (846 px at a 1440 px viewport) instead of being scaled down.
 
 ## Quick start
 
@@ -22,7 +27,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python scripts/fetch_data.py   # refresh data/github.json + data/contributions.json
-python scripts/build.py        # rebuild 48 SVGs, README.md and preview/index.html
+python scripts/build.py        # rebuild 40 SVGs, README.md and preview/index.html
 python scripts/selftest.py     # XML validity, animation contracts, links, weight budget
 ```
 
@@ -30,38 +35,58 @@ python scripts/selftest.py     # XML validity, animation contracts, links, weigh
 `gh auth token`, otherwise anonymous access. A failure never crashes a build —
 it keeps the previous `data/*.json` and prints a warning.
 
+## The v2 scene builders
+
+| script | scenes (all 864 px wide) |
+| --- | --- |
+| `scripts/scene_masthead.py` | `build_masthead` 864×420 (giant Anton name, swinging hero, THWIP! burst, barcode) · `build_radar` 864×106 (NOW strip, 3 items) |
+| `scripts/scene_work2.py` | `build_cover` 864×428 (ISSUE #01 MultiLink cover) · `build_bench` 864×98 (NEXT ARC strip: ISSUE #02 / #03) |
+| `scripts/scene_system2.py` | `build_blueprint` 864×560 (four bands EDGE / CONTROL / DATA / LEARN, labelled retrieve / context wires) · `build_doctrine` 864×360 (six rule cards) |
+| `scripts/scene_web2.py` | `build_arsenal2` 864×390 (5×2 LOADOUT cards) · `build_city2` 864×372 (contribution skyline, one tower per week) |
+| `scripts/scene_misc2.py` | `build_bugle2` 864×176 (live headlines + ticker) · `build_footer2` 864×300 (sunset footer) |
+
+The v1 builders (`scene_hero.py`, `scene_work.py`, `scene_system.py`,
+`scene_web.py`, `scene_misc.py`) stay in the repo as reference for the archived
+layout; `scene_hero.py` is still imported for the shared `swing_figure`,
+`skyline` and helper shapes. `build_arsenal2`, `build_city2`, `build_bugle2` and
+`build_footer2` keep their `2` suffix so they never collide with the v1 names.
+
+Motion: `scene_masthead` (SMIL swing, CSS pop/twinkle), `scene_work2` (SMIL flow
+dots + CSS spin/blink), `scene_system2` (SMIL wire pulses, additive spinner,
+CSS `dIn`/`bpBlink`), `scene_web2` (CSS `cardIn`/`bpBlink`; SMIL searchlight,
+stars, beacon + additive bobbing spider), `scene_misc2` (CSS ticker, twinkle,
+glow; additive SMIL hero swing).
+
 ## Editing the copy
 
 Open `profile.yml` and change any of:
 
 | key | where it appears |
 | --- | --- |
-| `name`, `tagline`, `positioning` | hero masthead + radar intro |
-| `one_liner`, `email`, `handle`, `github` | intro paragraph, contact links, footer chips |
-| `now[]` | "ON THE RADAR" strip (3 items: label, text, accent) |
+| `name`, `tagline`, `positioning` | masthead (giant name, ribbon, positioning line) |
+| `one_liner`, `email`, `handle`, `github` | radar intro, contact links, footer chips |
+| `now[]` | radar NOW strip + its alt text (3 items: label, text, accent) |
 | `dossier[]` | the collapsible "UNMASK THE DOSSIER" details block |
-| `featured` | ISSUE #01 cover, heading, bullets, stats line |
-| `teasers[]` | ISSUE #02 / #03 "IN THE LAB" teaser covers + README lines |
+| `featured` | ISSUE #01 cover (`bullets`, `stats_line`, `stats_note`) + README heading |
+| `teasers[]` | ISSUE #02 / #03 bench strip (`issue`, `title`, `line`, `subtitle`) |
 | `system_design.lead` | SYSTEMS LAB intro paragraph |
 | `system_design.flow[]` | README bullets for the blueprint bands (`label`, `text`) |
-| `system_design.doctrine[]` (6) | DESIGN DOCTRINE cards + README list (`title`, `text`, `icon`) |
+| `system_design.doctrine[]` (6) | DESIGN DOCTRINE cards + README one-breath line (`title`, `text`, `icon`) |
 | `system_design.notes` | single line in the blueprint's NOTES strip |
 | `stack[]` (10) | LOADOUT cards + the two README homonym lines (`group: systems \| ai`) |
 | `footer_line`, `footer_note` | footer caption card |
 
-The SYSTEMS LAB section pairs two builders in `scripts/scene_system.py`:
-`build_blueprint` (1150×620 — four bands EDGE / CONTROL / DATA / LEARN with
-animated wire pulses, a rotating orchestrator loop and labelled retrieve /
-context wires) and `build_doctrine` (1150×376 — six design-rule cards). Icons
-for the doctrine cards are local (`target`, `math`, `trade`, `fail`, `pulse`,
-`core`); the System Design and Distributed Systems stack cards use the custom
-`arch` and `mesh` glyphs in `scripts/icons.py`.
+Icons for the doctrine cards are local (`target`, `math`, `trade`, `fail`,
+`pulse`, `core`); the System Design and Distributed Systems stack cards use the
+custom `arch` and `mesh` glyphs in `scripts/icons.py`.
 
 Then run `python scripts/build.py && python scripts/selftest.py`.
 
 The daily numbers (latest commit, stars/forks, contribution counts, streaks,
 busiest day, month marks) are **not** in `profile.yml` — they come from
 `data/*.json` via `scripts/build_meta.py` and are recomputed on every build.
+Long commit subjects are compacted for the Bugle headline by `short_commit()`
+in `scripts/build.py`; the ticker keeps the full message.
 
 ## Previewing
 
@@ -70,31 +95,31 @@ busiest day, month marks) are **not** in `profile.yml` — they come from
 - **As screenshots** (Playwright + your installed Chrome):
 
   ```powershell
-  python scripts/shot.py preview/index.html preview-light.png --w 1000 --full --wait 2500 --scheme light
-  python scripts/shot.py preview/index.html preview-dark.png  --w 1000 --full --wait 2500 --scheme dark
-  python scripts/shot.py preview/index.html preview-still.png --w 1000 --full --scheme dark --reduce
-  python scripts/shot.py preview/index.html preview-mobile.png --w 390 --full --scheme dark
+  python scripts/shot.py preview/index.html preview-light.png --w 1440 --full --wait 2500 --scheme light
+  python scripts/shot.py preview/index.html preview-dark.png  --w 1440 --full --wait 2500 --scheme dark
+  python scripts/shot.py preview/index.html preview-still.png --w 1440 --full --scheme dark --reduce
+  python scripts/shot.py preview/index.html preview-mobile.png --w 390 --full --scheme light
   ```
 
 - **A single scene** at a point in time (filmstrip):
 
   ```powershell
-  python scripts/frames.py assets/light/bugle.svg bugle-frames.png --times 1,4 --w 1150
+  python scripts/frames.py assets/light/bugle.svg bugle-frames.png --times 1,4 --w 864
   ```
 
 - **Fast per-scene iteration:** each `scripts/scene_*.py` has a `__main__`
   block that writes `preview/_*.svg` + `preview/_*.html` contact sheets
-  (e.g. `python scripts/scene_web.py`, then screenshot `preview/_web.html`).
+  (`_mh.html`, `_work2.html`, `_sys2.html`, `_web2.html`, `_misc2.html`).
 
 ## How README uses the assets
 
 Each graphic is a `<picture>` with four candidates:
 
 ```html
-<source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/hero-still.svg?v=YYYYMMDD">
-<source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg?v=YYYYMMDD">
-<source media="(prefers-reduced-motion: reduce)" srcset="assets/light/hero-still.svg?v=YYYYMMDD">
-<img src="assets/light/hero.svg?v=YYYYMMDD" alt="…" width="1150" height="500">
+<source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/masthead-still.svg?v=YYYYMMDD">
+<source media="(prefers-color-scheme: dark)" srcset="assets/dark/masthead.svg?v=YYYYMMDD">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/light/masthead-still.svg?v=YYYYMMDD">
+<img src="assets/light/masthead.svg?v=YYYYMMDD" alt="…" width="864" height="420">
 ```
 
 - Light mode = classic red-and-blue suit; dark mode = symbiote black suit.
@@ -104,9 +129,12 @@ Each graphic is a `<picture>` with four candidates:
 - Real markdown text mirrors every graphic (intro, bullets, dossier, stack,
   city stats, Bugle headlines) for accessibility, SEO and mobile readers.
 
-Scene sizes: hero 1150×500 · radar 1150×128 · cover 1150×540 · teasers 392×210 ·
-blueprint 1150×620 · doctrine 1150×376 · arsenal 1150×470 · city 1150×470 ·
-bugle 1150×208 · divider 1150×46 · footer 1150×340.
+Scene sizes: masthead 864×420 · radar 864×106 · cover 864×428 · bench 864×98 ·
+blueprint 864×560 · doctrine 864×360 · arsenal 864×390 · city 864×372 ·
+bugle 864×176 · footer 864×300.
+
+README sections (6): `THE ORIGIN`, `SELECTED WORK`, `SYSTEMS LAB`, `WEB ARSENAL`,
+`LIVE FROM GITHUB`, `SEND A SIGNAL` — each headed `## ◆ …`.
 
 ## The daily refresh
 
@@ -128,24 +156,29 @@ cannot push, add a fine-grained PAT as an Actions secret and use it for checkout
 
 1. Add the copy to `profile.yml` (reuse `featured` for a second project or add a
    key).
-2. Copy `build_cover` in `scripts/scene_work.py` (or write a new builder that
+2. Copy `build_cover` in `scripts/scene_work2.py` (or write a new builder that
    accepts `theme, project, still`).
 3. Register it in `scripts/build.py` (`DIMS`, `ORDER`, `README_ASSETS`,
-   `build_svg`, `alt_for`) and in `scripts/selftest.py`'s expectations
-   (`13 <picture> blocks`, `7 sections`, etc.).
-4. Rebuild + selftest. When RAG Engine or Agents ships, swap their teaser for a
-   proper Issue cover and drop the "IN THE LAB" note.
+   `build_svg`, `alt_for`) and adjust `scripts/selftest.py`'s expectations
+   (`10 <picture> blocks`, `6 sections`, etc.).
+4. Rebuild + selftest. When RAG Engine or Agents ships, swap their bench line
+   for a proper Issue cover and drop the "in the lab" note.
 
 ## QA & housekeeping
 
-- `selftest.py` checks: 48 SVGs parse, sizes/viewBox, `<title>`/`<desc>`,
+- `selftest.py` checks: 40 SVGs parse, sizes/viewBox (all 864 wide), `<title>`/`<desc>`,
   `role="img"`, no external href/src, no `<script>`, no `<image>`, still
-  variants are motion-free, animated variants aren't, README picture blocks and
-  their files resolve, links exist, weight budget (≤1600 KB disk, ≤450 KB/view).
+  variants are motion-free, animated variants aren't, expected CSS/SMIL motion
+  per scene, SMIL safety (any `animateTransform` on a `<g transform>` must be
+  `additive="sum"` so it never teleports its element), retired v1 assets are
+  gone, README picture blocks and their files resolve, only profile links
+  (GitHub `Twinion16`, MultiLink, mailto), weight budget (≤1600 KB disk,
+  ≤450 KB/view).
 - `preview/_*`, `refs/`, `__pycache__` are git-ignored scratch areas.
-- Fonts (Bangers, Dela Gothic One, Space Grotesk, JetBrains Mono — SIL OFL) and
-  icons (Simple Icons — CC0) are credited in the README footer; subsets are
-  embedded as WOFF2 base64 inside the SVGs, so GitHub camo needs no external
-  requests.
+- Fonts (Anton, Bangers, Space Grotesk, JetBrains Mono — SIL OFL) and icons
+  (Simple Icons — CC0) are credited in the README footer; subsets are embedded
+  as WOFF2 base64 inside the SVGs, so GitHub camo needs no external requests.
+  (Dela Gothic One is still registered in `scripts/fonts.py` for the archived v1
+  hero builder, but no v2 scene embeds it.)
 - Theme tokens (paper, ink, red/blue/cyan/yellow/magenta, halftone) live in
   `THEMES` in `scripts/svgkit.py`; edit once, every scene follows.

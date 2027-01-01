@@ -14,6 +14,7 @@ import fonts as fontpipe
 ROOT = Path(__file__).resolve().parent.parent
 
 FAMILY = {
+    "anton": ("Anton", 400),
     "bangers": ("Bangers", 400),
     "delagothic": ("Dela Gothic One", 400),
     "spacegrotesk500": ("Space Grotesk", 500),
