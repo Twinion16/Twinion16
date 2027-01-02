@@ -154,26 +154,26 @@ I design systems the way I debug them: trace the request end to end, name the bo
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/city-still.svg?v=20270102">
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/city.svg?v=20270102">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/city-still.svg?v=20270102">
-  <img src="assets/light/city.svg?v=20270102" alt="The City Never Sleeps — a comic night skyline where every building is one week of GitHub contributions; every lit window is a contribution, and a searchlight sweeps from the tallest tower. Contributions: 102 in 371 days, 9 active days, 4-day streak. Busiest day Jan 1, 2027 with 35." width="864" height="372">
+  <img src="assets/light/city.svg?v=20270102" alt="The City Never Sleeps — a comic night skyline where every building is one week of GitHub contributions; every lit window is a contribution, and a searchlight sweeps from the tallest tower. Contributions: 129 in 371 days, 9 active days, 4-day streak. Busiest day Jan 1, 2027 with 40." width="864" height="372">
 </picture>
 </div>
 
-**102 contributions** · 9 active days · 4-day longest streak · busiest day Jan 1, 2027 — 35 contributions · 371 days tracked. One tower per week, every lit window is a contribution — [live graph on GitHub](https://github.com/Twinion16).
+**129 contributions** · 9 active days · 4-day longest streak · busiest day Jan 1, 2027 — 40 contributions · 371 days tracked. One tower per week, every lit window is a contribution — [live graph on GitHub](https://github.com/Twinion16).
 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/dark/bugle-still.svg?v=20270102">
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/bugle.svg?v=20270102">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/light/bugle-still.svg?v=20270102">
-  <img src="assets/light/bugle.svg?v=20270102" alt="The Daily Bugle, live headlines — LATEST COMMIT · c3865ca: Merge PR #42 | IN THE LAB · NEXT ARC: RAG ENGINE + AGENTS: first look at what comes next | CITY DESK · CONTRIBUTIONS: 102 contributions, a 4-day streak and a 35-commit day" width="864" height="176">
+  <img src="assets/light/bugle.svg?v=20270102" alt="The Daily Bugle, live headlines — LATEST COMMIT · 2fb88e7: Merge PR #48 | IN THE LAB · NEXT ARC: RAG ENGINE + AGENTS: first look at what comes next | CITY DESK · CONTRIBUTIONS: 129 contributions, a 4-day streak and a 40-commit day" width="864" height="176">
 </picture>
 </div>
 
-- **LATEST COMMIT · c3865ca** — [*Merge pull request #42 from Twinion16/fix/m6-runtime-capability-sync*](https://github.com/Twinion16/MultiLink/commit/c3865ca)
+- **LATEST COMMIT · 2fb88e7** — [*Merge pull request #48 from Twinion16/docs/readme-refresh*](https://github.com/Twinion16/MultiLink/commit/2fb88e7)
 - **IN THE LAB · NEXT ARC** — RAG ENGINE + AGENTS: first look at what comes next
-- **CITY DESK · CONTRIBUTIONS** — 102 contributions, a 4-day streak and a 35-commit day
+- **CITY DESK · CONTRIBUTIONS** — 129 contributions, a 4-day streak and a 40-commit day
 
-<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2027-01-02 04:15 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
+<sub>🗞️ Wire refreshed automatically every day by GitHub Actions · last build 2027-01-02 13:38 UTC · <a href="https://github.com/Twinion16/Twinion16/actions">see the press room</a></sub>
 
 ## ◆ SEND A SIGNAL — LET'S BUILD
 
