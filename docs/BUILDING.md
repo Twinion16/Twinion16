@@ -9,7 +9,7 @@ subsets into the SVGs).
 profile.yml          ← you edit this (copy, stack, links)
 data/*.json          ← fetched by scripts/fetch_data.py (live numbers)
 scripts/             ← scene builders + orchestrator
-assets/{light,dark}  ← generated: 10 scenes × 2 themes × {animated, still} = 40 SVGs
+assets/{light,dark}  ← generated: 11 scenes × 2 themes × {animated, still} = 44 SVGs
 README.md            ← generated
 preview/index.html   ← generated local preview with GitHub-ish styling
 ```
@@ -27,7 +27,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python scripts/fetch_data.py   # refresh data/github.json + data/contributions.json
-python scripts/build.py        # rebuild 40 SVGs, README.md and preview/index.html
+python scripts/build.py        # rebuild 44 SVGs, README.md and preview/index.html
 python scripts/selftest.py     # XML validity, animation contracts, links, weight budget
 ```
 
@@ -40,7 +40,7 @@ it keeps the previous `data/*.json` and prints a warning.
 | script | scenes (all 864 px wide) |
 | --- | --- |
 | `scripts/scene_masthead.py` | `build_masthead` 864×420 (giant Anton name, swinging hero, THWIP! burst, barcode) · `build_radar` 864×106 (NOW strip, 3 items) |
-| `scripts/scene_work2.py` | `build_cover` 864×428 (ISSUE #01 MultiLink cover) · `build_bench` 864×98 (NEXT ARC strip: ISSUE #02 / #03) |
+| `scripts/scene_work2.py` | `build_cover` 864×428 (ISSUE #01 MultiLink cover) · `build_cover2` 864×428 (ISSUE #02 PastePigeon cover) · `build_bench` 864×98 (NEXT ARC strip: ISSUE #03 / #04) |
 | `scripts/scene_system2.py` | `build_blueprint` 864×560 (four bands EDGE / CONTROL / DATA / LEARN, labelled retrieve / context wires) · `build_doctrine` 864×360 (six rule cards) |
 | `scripts/scene_web2.py` | `build_arsenal2` 864×390 (5×2 LOADOUT cards) · `build_city2` 864×372 (contribution skyline, one tower per week) |
 | `scripts/scene_misc2.py` | `build_bugle2` 864×176 (live headlines + ticker) · `build_footer2` 864×300 (sunset footer) |
@@ -52,7 +52,8 @@ layout; `scene_hero.py` is still imported for the shared `swing_figure`,
 `build_footer2` keep their `2` suffix so they never collide with the v1 names.
 
 Motion: `scene_masthead` (SMIL swing, CSS pop/twinkle), `scene_work2` (SMIL flow
-dots + CSS spin/blink), `scene_system2` (SMIL wire pulses, additive spinner,
+dots + CSS spin/blink; cover2 adds `<animateMotion>` packets along the Noise XX
+wires), `scene_system2` (SMIL wire pulses, additive spinner,
 CSS `dIn`/`bpBlink`), `scene_web2` (CSS `cardIn`/`bpBlink`; SMIL searchlight,
 stars, beacon + additive bobbing spider), `scene_misc2` (CSS ticker, twinkle,
 glow; additive SMIL hero swing).
@@ -67,8 +68,9 @@ Open `profile.yml` and change any of:
 | `one_liner`, `email`, `handle`, `github` | radar intro, contact links, footer chips |
 | `now[]` | radar NOW strip + its alt text (3 items: label, text, accent) |
 | `dossier[]` | the collapsible "UNMASK THE DOSSIER" details block |
-| `featured` | ISSUE #01 cover (`bullets`, `stats_line`, `stats_note`) + README heading |
-| `teasers[]` | ISSUE #02 / #03 bench strip (`issue`, `title`, `line`, `subtitle`) |
+| `featured` | ISSUE #01 MultiLink cover (`bullets`, `stats_line`, `stats_note`, `issue`, `title`, `tagline`) + README heading |
+| `featured2` | ISSUE #02 PastePigeon cover (same keys as `featured`) + README heading |
+| `teasers[]` | ISSUE #03 / #04 bench strip (`issue`, `title`, `line`, `subtitle`) |
 | `system_design.lead` | SYSTEMS LAB intro paragraph |
 | `system_design.flow[]` | README bullets for the blueprint bands (`label`, `text`) |
 | `system_design.doctrine[]` (6) | DESIGN DOCTRINE cards + README one-breath line (`title`, `text`, `icon`) |
@@ -129,9 +131,14 @@ Each graphic is a `<picture>` with four candidates:
 - Real markdown text mirrors every graphic (intro, bullets, dossier, stack,
   city stats, Bugle headlines) for accessibility, SEO and mobile readers.
 
-Scene sizes: masthead 864×420 · radar 864×106 · cover 864×428 · bench 864×98 ·
-blueprint 864×560 · doctrine 864×360 · arsenal 864×390 · city 864×372 ·
-bugle 864×176 · footer 864×300.
+Scene sizes: masthead 864×420 · radar 864×106 · cover 864×428 · cover2 864×428 ·
+bench 864×98 · blueprint 864×560 · doctrine 864×360 · arsenal 864×390 ·
+city 864×372 · bugle 864×176 · footer 864×300.
+
+Selected work shows two full covers — ISSUE #01 MultiLink and ISSUE #02
+PastePigeon — each followed by its real markdown heading, bullets and source
+link, then the NEXT ARC bench strip for the in-development teasers (#03 RAG
+Engine, #04 Agents). The ticker carries a live wire line for both repos.
 
 README sections (6): `THE ORIGIN`, `SELECTED WORK`, `SYSTEMS LAB`, `WEB ARSENAL`,
 `LIVE FROM GITHUB`, `SEND A SIGNAL` — each headed `## ◆ …`.
@@ -154,25 +161,34 @@ cannot push, add a fine-grained PAT as an Actions secret and use it for checkout
 
 ## Adding a real project cover
 
-1. Add the copy to `profile.yml` (reuse `featured` for a second project or add a
-   key).
-2. Copy `build_cover` in `scripts/scene_work2.py` (or write a new builder that
-   accepts `theme, project, still`).
-3. Register it in `scripts/build.py` (`DIMS`, `ORDER`, `README_ASSETS`,
-   `build_svg`, `alt_for`) and adjust `scripts/selftest.py`'s expectations
-   (`10 <picture> blocks`, `6 sections`, etc.).
-4. Rebuild + selftest. When RAG Engine or Agents ships, swap their bench line
-   for a proper Issue cover and drop the "in the lab" note.
+PastePigeon (ISSUE #02) was added exactly this way: a `featured2` block in
+`profile.yml`, `build_cover2` in `scripts/scene_work2.py`, then registration in
+`scripts/build.py`. For a third project:
+
+1. Add the copy to `profile.yml` (e.g. a `featured3` block with `repo`,
+   `issue`, `title`, `tagline`, `bullets`, `stats_line`, `stats_note`).
+2. Copy `build_cover` (or `build_cover2`) in `scripts/scene_work2.py`, or write
+   a new builder that accepts `theme, project, still` and returns `d.finish(...)`.
+3. Register it in `scripts/build.py`: `DIMS`, `ORDER` / `README_ASSETS`,
+   `make_context` (project + `find_repo` + ticker line), `alt_for`, `build_svg`,
+   `render_readme` and `render_preview` (cover `<picture>`, heading, bullets,
+   source link). Add the scene to `EXPECT_CSS` / `EXPECT_SMIL` in
+   `scripts/selftest.py` and a link check; picture counts follow `ORDER`.
+4. Rebuild + selftest. `featured2.stats_note` and the cover captions are a
+   snapshot date — refresh them when the repo ships a new release. When RAG
+   Engine or Agents ships, swap their bench line for a proper Issue cover and
+   drop the "in the lab" note.
 
 ## QA & housekeeping
 
-- `selftest.py` checks: 40 SVGs parse, sizes/viewBox (all 864 wide), `<title>`/`<desc>`,
+- `selftest.py` checks: 44 SVGs parse, sizes/viewBox (all 864 wide), `<title>`/`<desc>`,
   `role="img"`, no external href/src, no `<script>`, no `<image>`, still
   variants are motion-free, animated variants aren't, expected CSS/SMIL motion
   per scene, SMIL safety (any `animateTransform` on a `<g transform>` must be
   `additive="sum"` so it never teleports its element), retired v1 assets are
   gone, README picture blocks and their files resolve, only profile links
-  (GitHub `Twinion16`, MultiLink, mailto), weight budget (≤1600 KB disk,
+  (GitHub `Twinion16`, MultiLink, PastePigeon, mailto), PastePigeon Issue #02
+  heading/tagline, bench numbering #03 / #04, weight budget (≤1600 KB disk,
   ≤450 KB/view).
 - `preview/_*`, `refs/`, `__pycache__` are git-ignored scratch areas.
 - Fonts (Anton, Bangers, Space Grotesk, JetBrains Mono — SIL OFL) and icons

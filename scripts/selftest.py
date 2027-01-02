@@ -22,8 +22,8 @@ FAILS: list[str] = []
 # v1 scenes retired in the Director's Cut; their files must be gone
 RETIRED = ("hero", "divider", "teaser-rag", "teaser-agents")
 # scenes that legitimately carry CSS motion instead of SMIL (or both)
-EXPECT_CSS = {"cover", "bench", "blueprint", "doctrine", "arsenal", "city", "footer"}
-EXPECT_SMIL = {"masthead", "cover", "blueprint", "city", "footer"}
+EXPECT_CSS = {"cover", "cover2", "bench", "blueprint", "doctrine", "arsenal", "city", "footer"}
+EXPECT_SMIL = {"masthead", "cover", "cover2", "blueprint", "city", "footer"}
 
 
 def check(cond: bool, msg: str) -> None:
@@ -126,7 +126,11 @@ def main() -> int:
         check(f"/{gone}." not in readme and f"/{gone}-still." not in readme, f"README still references retired v1 scene {gone}")
     check("mailto:aradhgoyal1604@gmail.com" in readme, "README missing mailto link")
     check("https://github.com/Twinion16/MultiLink" in readme, "README missing MultiLink link")
+    check("https://github.com/Twinion16/pastepigeon" in readme, "README missing PastePigeon link")
     check("https://github.com/Twinion16" in readme, "README missing GitHub link")
+    check("ISSUE #02" in readme and "PASTEPIGEON" in readme, "README missing PastePigeon Issue #02 cover heading")
+    check("One Clipboard. All Your Devices." in readme, "README missing PastePigeon tagline text")
+    check("Issue #03" in readme and "Issue #04" in readme, "README next-arc bench alt text should be numbered #03 / #04")
     check("prefers-color-scheme: dark" in readme and "prefers-reduced-motion: reduce" in readme,
           "README missing dark / reduced-motion sources")
     check("NEXT ARC" in readme.upper() and "in the lab" in readme, "README missing next-arc bench labelling")
@@ -137,7 +141,7 @@ def main() -> int:
     for bad in ("None", "{", "}", "TODO", "lorem", "undefined"):
         check(bad not in readme, f"README contains suspicious placeholder text: {bad!r}")
     check(len(re.findall(r"^## ◆ ", readme, re.M)) == 6, "expected 6 styled section headings")
-    # only real links: GitHub profile / MultiLink repo / commits / actions + mailto
+    # only real links: GitHub profile / MultiLink + PastePigeon repos / commits / actions + mailto
     urls = set(re.findall(r"https?://[^\s\)\"'>]+", readme))
     for u in urls:
         clean = u.rstrip(".,;")

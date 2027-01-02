@@ -25,13 +25,14 @@ from scene_masthead import build_masthead, build_radar  # noqa: E402
 from scene_misc2 import build_bugle2, build_footer2  # noqa: E402
 from scene_system2 import build_blueprint, build_doctrine  # noqa: E402
 from scene_web2 import build_arsenal2, build_city2  # noqa: E402
-from scene_work2 import build_bench, build_cover  # noqa: E402
+from scene_work2 import build_bench, build_cover, build_cover2  # noqa: E402
 from svgkit import THEMES  # noqa: E402
 
 DIMS = {
     "masthead": (864, 420),
     "radar": (864, 106),
     "cover": (864, 428),
+    "cover2": (864, 428),
     "bench": (864, 98),
     "blueprint": (864, 560),
     "doctrine": (864, 360),
@@ -40,7 +41,7 @@ DIMS = {
     "bugle": (864, 176),
     "footer": (864, 300),
 }
-ORDER = ["masthead", "radar", "cover", "bench", "blueprint", "doctrine", "arsenal", "city", "bugle", "footer"]
+ORDER = ["masthead", "radar", "cover", "cover2", "bench", "blueprint", "doctrine", "arsenal", "city", "bugle", "footer"]
 README_ASSETS = list(ORDER)
 
 
@@ -87,11 +88,16 @@ def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
     else:
         headlines.append({"kicker": "CITY DESK · CONTRIBUTIONS", "headline": "The city is quiet... for now"})
 
+    feat2 = prof["featured2"]
+    pigeon_repo = find_repo(gh, feat2["repo"])
+
     wire = []
     if latest:
         wire.append(f"LATEST: {latest['sha']} {latest['message']}")
     pushed = fmt_day((repo.get("pushed_at") or "")[:10])
     wire.append(f"{repo['name'].upper()}: {repo['stars']} stars · {repo['forks']} forks · last push {pushed}")
+    pigeon_pushed = fmt_day((pigeon_repo.get("pushed_at") or "")[:10])
+    wire.append(f"{pigeon_repo['name'].upper()}: {pigeon_repo['stars']} stars · {pigeon_repo['forks']} forks · last push {pigeon_pushed}")
     if b:
         wire.append(
             f"CITY DESK: {stats['total']} contributions in {stats['days']} days · {stats['streak']}-day streak · "
@@ -107,12 +113,18 @@ def make_context(prof: dict, gh: dict, contrib: dict) -> dict:
         "bullets": feat["bullets"], "stats_line": feat["stats_line"],
         "stats_note": feat.get("stats_note", ""), "repo": feat["repo"],
     }
+    pigeon_proj = {
+        "issue": feat2["issue"], "title": feat2["title"], "tagline": feat2["tagline"],
+        "bullets": feat2["bullets"], "stats_line": feat2["stats_line"],
+        "stats_note": feat2.get("stats_note", ""), "repo": feat2["repo"],
+    }
     bench_items = [
         {"issue": tz["issue"], "title": tz["title"], "line": tz.get("line") or tz["subtitle"]}
         for tz in teasers
     ]
     return {
         "stats": stats, "repo": repo, "commits": commits, "latest": latest,
+        "pigeon_repo": pigeon_repo, "pigeon_proj": pigeon_proj,
         "headlines": headlines, "ticker": ticker, "cover_proj": cover_proj, "bench_items": bench_items,
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "built_day": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -133,6 +145,11 @@ def alt_for(name: str, prof: dict, ctx: dict) -> str:
     if name == "cover":
         return (f"{cover['title']} — Issue #{cover['issue']} comic cover. {cover['tagline']} "
                 + " ".join(cover["bullets"]) + f" {cover['stats_line']}.")
+    if name == "cover2":
+        p2 = ctx["pigeon_proj"]
+        return (f"PastePigeon — Issue #{p2['issue']} comic cover: a clipboard flows through a Noise XX encrypted channel "
+                "into a Windows tray app, an Android scaffold and the pigeon CLI. "
+                f"{p2['title']} — {p2['tagline']} " + " ".join(p2["bullets"]) + f" {p2['stats_line']}.")
     if name == "bench":
         return ("Next arc — in the lab: "
                 + " | ".join(f"Issue #{it['issue']} {it['title']}: {it['line']}" for it in ctx["bench_items"]))
@@ -174,6 +191,8 @@ def build_svg(name: str, theme: dict, still: bool, prof: dict, ctx: dict) -> str
         return build_radar(theme, prof["now"], still=still)
     if name == "cover":
         return build_cover(theme, ctx["cover_proj"], still=still)
+    if name == "cover2":
+        return build_cover2(theme, ctx["pigeon_proj"], still=still)
     if name == "bench":
         return build_bench(theme, ctx["bench_items"], still=still)
     if name == "blueprint":
@@ -235,15 +254,16 @@ def pic(name: str, alt: str, tag: str, prefix: str = "", bust: bool = True) -> s
 
 def intro_md(prof: dict, ctx: dict) -> str:
     return ("**Many strands. One web.** I'm Aradhy — an AI engineer who designs systems end to end: bonding networks "
-            "in Rust, grounding retrieval in evals, and giving agents guardrails.")
+            "and syncing clipboards in Rust, grounding retrieval in evals, and giving agents guardrails.")
 
 
 def links_md(prof: dict) -> str:
     mail = f"mailto:{prof['email']}?subject=Signal%20from%20GitHub"
     gh = f"https://github.com/{prof['github']}"
     repo = f"https://github.com/{prof['github']}/{prof['featured']['repo']}"
+    pigeon = f"https://github.com/{prof['github']}/{prof['featured2']['repo']}"
     return (f"[**✉ EMAIL**]({mail}) &nbsp;·&nbsp; [**GITHUB · @{prof['handle']}**]({gh}) "
-            f"&nbsp;·&nbsp; [**MULTILINK**]({repo})")
+            f"&nbsp;·&nbsp; [**MULTILINK**]({repo}) &nbsp;·&nbsp; [**PASTEPIGEON**]({pigeon})")
 
 
 def city_line(ctx: dict) -> str:
@@ -297,14 +317,18 @@ def bugle_bullets(ctx: dict) -> list[str]:
 
 def render_readme(prof: dict, ctx: dict, tag: str) -> str:
     feat = prof["featured"]
+    feat2 = prof["featured2"]
     repo = ctx["repo"]
+    pigeon_repo = ctx["pigeon_repo"]
     alt = {n: alt_for(n, prof, ctx) for n in ORDER}
     mail = f"mailto:{prof['email']}?subject=Signal%20from%20GitHub"
     gh_url = f"https://github.com/{prof['github']}"
     repo_url = repo.get("html_url") or f"https://github.com/{prof['github']}/{feat['repo']}"
+    pigeon_url = pigeon_repo.get("html_url") or f"https://github.com/{prof['github']}/{feat2['repo']}"
 
     dossier = "\n\n".join(f"**{d['kicker']}** {d['text']}" for d in prof["dossier"])
     feat_bullets = "\n".join(f"- {x}" for x in feat["bullets"])
+    feat2_bullets = "\n".join(f"- {x}" for x in feat2["bullets"])
     sd = prof["system_design"]
     sd_flow_md = "\n".join(sd_flow_lines(prof))
     stack_md = "\n".join(stack_lines(prof))
@@ -357,6 +381,16 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 {feat_bullets}
 
 <sub><code>Rust</code> · 237 tests · 12/12 simulator scenarios · 92/92 checks · clippy + cargo-deny in CI · {feat['stats_note']} · <b><a href="{repo_url}">Read the source →</a></b></sub>
+
+<div align="center">
+<a href="{pigeon_url}">{pic("cover2", alt["cover2"], tag)}</a>
+</div>
+
+### 🕊️ ISSUE #{feat2['issue']} · [{feat2['repo']}]({pigeon_url}) — *{feat2['tagline'].title()}*
+
+{feat2_bullets}
+
+<sub><code>Rust</code> · Noise XX E2E · Tauri 2 + React · MIT · 46 unit tests · two-process E2E · v0.1.0-alpha.3 preview · <b><a href="{pigeon_url}">Read the source →</a></b></sub>
 
 <div align="center">
 {pic("bench", alt["bench"], tag)}
@@ -418,7 +452,7 @@ def render_readme(prof: dict, ctx: dict, tag: str) -> str:
 
 **Let's build it together.**
 
-[**✉ {prof['email']}**]({mail}) &nbsp;·&nbsp; [**GITHUB · @{prof['handle']}**]({gh_url}) &nbsp;·&nbsp; [**MULTILINK**]({repo_url})
+[**✉ {prof['email']}**]({mail}) &nbsp;·&nbsp; [**GITHUB · @{prof['handle']}**]({gh_url}) &nbsp;·&nbsp; [**MULTILINK**]({repo_url}) &nbsp;·&nbsp; [**PASTEPIGEON**]({pigeon_url})
 
 </div>
 
@@ -470,13 +504,17 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
     prefix = "../"
     p = lambda n: pic(n, alt[n], tag, prefix, False)  # noqa: E731
     feat = prof["featured"]
+    feat2 = prof["featured2"]
     repo = ctx["repo"]
+    pigeon_repo = ctx["pigeon_repo"]
     repo_url = repo.get("html_url") or f"https://github.com/{prof['github']}/{feat['repo']}"
+    pigeon_url = pigeon_repo.get("html_url") or f"https://github.com/{prof['github']}/{feat2['repo']}"
     alt = {n: alt_for(n, prof, ctx) for n in ORDER}
     mail = f"mailto:{prof['email']}?subject=Signal%20from%20GitHub"
     gh_url = f"https://github.com/{prof['github']}"
     dossier_html = "\n".join(f"<p><strong>{html.escape(d['kicker'])}</strong> {html.escape(d['text'])}</p>" for d in prof["dossier"])
     feat_bullets = "\n".join(f"<li>{html.escape(x)}</li>" for x in feat["bullets"])
+    feat2_bullets = "\n".join(f"<li>{html.escape(x)}</li>" for x in feat2["bullets"])
     stack_lis = "\n".join(f"<li>{ln[2:].replace('**', '').replace('*', '')}</li>" for ln in stack_lines(prof))
     sd = prof["system_design"]
     sd_flow_html = "\n".join(
@@ -515,7 +553,7 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 
 <div class="center">
 <p>{html.escape(intro_md(prof, ctx)).replace("**", "")}</p>
-<p><a href="{mail}"><strong>✉ EMAIL</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a></p>
+<p><a href="{mail}"><strong>✉ EMAIL</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a> &nbsp;·&nbsp; <a href="{pigeon_url}"><strong>PASTEPIGEON</strong></a></p>
 </div>
 
 <h2>◆ THE ORIGIN — WHO IS ARADHY?</h2>
@@ -541,6 +579,16 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 {feat_bullets}
 </ul>
 <p><sub><code>Rust</code> · 237 tests · 12/12 simulator scenarios · 92/92 checks · clippy + cargo-deny in CI · {html.escape(feat['stats_note'])} · <b><a href="{repo_url}">Read the source →</a></b></sub></p>
+
+<div class="center">
+<a href="{pigeon_url}">{p("cover2")}</a>
+</div>
+
+<h3>🕊️ ISSUE #{feat2['issue']} · <a href="{pigeon_url}">{html.escape(feat2['repo'])}</a> — <em>{html.escape(feat2['tagline'].title())}</em></h3>
+<ul>
+{feat2_bullets}
+</ul>
+<p><sub><code>Rust</code> · Noise XX E2E · Tauri 2 + React · MIT · 46 unit tests · two-process E2E · v0.1.0-alpha.3 preview · <b><a href="{pigeon_url}">Read the source →</a></b></sub></p>
 
 <div class="center">
 {p("bench")}
@@ -588,7 +636,7 @@ def render_preview(prof: dict, ctx: dict, tag: str) -> str:
 <div class="center">
 <h3>Got a hard system to design, a RAG pipeline to ship, or a role to fill?</h3>
 <p><strong>Let's build it together.</strong></p>
-<p><a href="{mail}"><strong>✉ {html.escape(prof['email'])}</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a></p>
+<p><a href="{mail}"><strong>✉ {html.escape(prof['email'])}</strong></a> &nbsp;·&nbsp; <a href="{gh_url}"><strong>GITHUB · @{prof['handle']}</strong></a> &nbsp;·&nbsp; <a href="{repo_url}"><strong>MULTILINK</strong></a> &nbsp;·&nbsp; <a href="{pigeon_url}"><strong>PASTEPIGEON</strong></a></p>
 </div>
 
 <div class="center">
@@ -635,7 +683,7 @@ def main() -> None:
     print(f"\nTotal on disk: {total / 1024:.1f} KB across {len(sizes)} SVGs")
     print(f"README weight per view (light animated): {view_anim / 1024:.1f} KB | (still / reduced motion): {view_still / 1024:.1f} KB")
     print(f"Cache-bust tag: v={tag} · build {ctx['built_at']}")
-    print("background: masthead · radar · cover · bench · blueprint · doctrine · arsenal · city · bugle · footer")
+    print("background: " + " · ".join(ORDER))
 
 
 if __name__ == "__main__":

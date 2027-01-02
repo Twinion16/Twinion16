@@ -5,7 +5,7 @@
 name: ARADHY
 handle: Twinion16
 tagline: "AI ENGINEER · SYSTEM DESIGN · RAG & AGENTS"
-positioning: "Building MultiLink — multipath internet bonding in Rust."
+positioning: "Building MultiLink & PastePigeon — open source in Rust."
 one_liner: "Many strands. One web."
 email: aradhgoyal1604@gmail.com
 github: Twinion16
@@ -13,7 +13,7 @@ github: Twinion16
 # --- THE ORIGIN · NOW strip + dossier ---------------------------------------
 now:
   - label: BUILDING
-    text: "MultiLink — bonding Wi-Fi, Ethernet and USB tethering into one link, in Rust."
+    text: "MultiLink & PastePigeon — open-source Rust systems: multipath networking and a universal clipboard."
     accent: cyan
   - label: EXPLORING
     text: "System design for AI products — RAG pipelines, retrieval evals and agent tooling that ships."
@@ -30,11 +30,11 @@ dossier:
   - kicker: THE DAY JOB (IN TRAINING)
     text: "Designing RAG pipelines, tool-using agents and the systems around them — chunking, hybrid retrieval, reranking, evals and guardrails — then wiring them into products people can actually trust."
   - kicker: THE NIGHT SHIFT
-    text: "Building MultiLink, a Rust system that bonds Wi-Fi, Ethernet and USB tethering into one resilient connection. 237 tests, a deterministic simulator, and a growing stack of ADRs."
+    text: "Building MultiLink, a Rust system that bonds Wi-Fi, Ethernet and USB tethering into one resilient connection (237 tests, a deterministic simulator, a growing stack of ADRs), and PastePigeon, an open-source universal clipboard with a Rust core, Windows tray app and headless CLI."
   - kicker: THE CODE OF HONOR
     text: "Measure before optimizing. Write the ADR. Tests or it didn't happen. Ship in public."
 
-# --- SELECTED WORK · featured cover (ISSUE #01) + teasers (#02, #03) --------
+# --- SELECTED WORK · featured covers (ISSUE #01, #02) + teasers (#03, #04) ---
 featured:
   repo: MultiLink
   issue: "01"
@@ -47,15 +47,27 @@ featured:
   stats_line: "RUST · 237 TESTS · 92/92 SIM CHECKS · CI ENFORCED"
   stats_note: "Dec 2026 snapshot"
 
+featured2:
+  repo: pastepigeon
+  issue: "02"
+  title: PASTEPIGEON
+  tagline: "ONE CLIPBOARD. ALL YOUR DEVICES."
+  bullets:
+    - "Windows tray app: auto-capture, history, quick send and pause-sync"
+    - "Rust core: Noise XX channel, QR pairing + 6-digit SAS, trusted devices"
+    - "pigeon CLI, 46 unit tests, two-process E2E; v0.1.0-alpha.3 on Releases"
+  stats_line: "RUST · NOISE XX · TAURI 2 · MIT · 46 TESTS"
+  stats_note: "alpha · Jan 2027"
+
 teasers:
   - kind: rag
-    issue: "02"
+    issue: "03"
     title: RAG ENGINE
     line: "Retrieval that cites its sources — hybrid search, honest evals."
     subtitle: "Retrieval that reads between the lines — hybrid search, grounded answers, honest evals."
     status: "IN DEVELOPMENT"
   - kind: agents
-    issue: "03"
+    issue: "04"
     title: AGENTS
     line: "Planning, memory and guarded actions that know their limits."
     subtitle: "Tools that act on what they find — planning, memory and guarded actions."
